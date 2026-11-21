@@ -756,4 +756,196 @@ export const INTERVIEW_QUESTIONS: InterviewQuestion[] = [
     howToAnswer:
       "Give a genuinely two-sided answer rather than only listing positives — advantages might include a broader range of problem-solving approaches and perspective; challenges might include communication style differences or assumptions that don't transfer across cultures. Back at least one side with a real example from your own experience so the answer doesn't stay purely theoretical.",
   },
+  {
+    id: 90,
+    category: "Handling Mistakes",
+    question: "Tell me about a time you made an error in the cockpit. How was it caught, and what did you change afterward?",
+    teaser: "The panel wants ownership, the trap that caught it, and a lasting change in your habits.",
+    howToAnswer:
+      "Pick a real operational error, not a disguised strength. Briefly set the scene, then be precise about the error itself and how it was trapped: by you, a crewmember, a checklist or ATC. Spend the most time on what you changed afterward: a new personal habit, a briefing item, or how you now use a checklist or flow. Interviewers listen for ownership without self-flagellation, an understanding of threat and error management (threat, error, trap, undesired state) and evidence the lesson stuck. Avoid blaming others, and avoid errors so trivial they sound evasive or so serious they raise doubts you can't resolve in two minutes.",
+  },
+  {
+    id: 91,
+    category: "Handling Mistakes",
+    question: "Describe a time you received criticism or a poor assessment that you felt was unfair. How did you respond?",
+    teaser: "Tests whether you can take feedback professionally even when you disagree with it.",
+    howToAnswer:
+      "This question is about emotional control and professionalism, not about proving you were right. Describe the feedback neutrally, without sarcasm, then explain how you handled it in the moment: listening fully, asking for specifics, and not arguing on the spot. Show that you reflected honestly afterward and took whatever part of it was valid. If you did raise a disagreement, explain how you did it through the right channel, calmly and with facts. A strong close shows a better working relationship afterward or a skill you improved. Never criticise a former training captain or examiner by name or in heated terms.",
+  },
+  {
+    id: 92,
+    category: "Handling Mistakes",
+    question: "Tell me about a time a colleague made a mistake. How did you handle it?",
+    teaser: "Shows how you protect safety and the relationship at the same time.",
+    howToAnswer:
+      "Choose an example where the mistake mattered operationally. Explain how you noticed it, how you raised it (timing, tone and words matter here; in flight that means clear, assertive callouts), and how the error was corrected. Then cover what happened afterward: a debrief that was constructive rather than accusatory, and whether you reported it if the situation called for it. The panel wants to see that you speak up regardless of rank, that you separate the person from the error, and that you understand just culture: honest mistakes are reported and learned from, not hidden or punished.",
+  },
+  {
+    id: 93,
+    category: "Handling Mistakes",
+    question: "Have you ever filed a safety report about your own mistake? Walk us through it.",
+    teaser: "Probes whether you genuinely believe in reporting culture or only say you do.",
+    howToAnswer:
+      "If you have a real example, describe the event briefly, why you chose to report it, what the report covered and what came of it: a procedural change, a trend the safety department spotted, or simply a lesson shared. If you've never filed one, say so honestly and explain when you would, then describe an equivalent such as a candid debrief or an incident you discussed with your chief pilot. Interviewers value candour about self-reporting very highly because the whole safety system depends on it. Avoid any suggestion that you'd hide an event to protect your record.",
+  },
+  {
+    id: 94,
+    category: "Handling Mistakes",
+    question: "What is the biggest professional lesson you've learned from a failure?",
+    teaser: "Looks for self-awareness and growth, not a polished story with no real failure in it.",
+    howToAnswer:
+      "Choose a genuine setback, such as a failed check ride, a missed opportunity or a poor decision, and be honest about your part in it. Keep the description short and focus on what you understood afterward about yourself: preparation habits, overconfidence, or how you handle pressure. Then show the concrete change and evidence it worked, such as passing the re-check, a later success, or feedback that confirmed the improvement. If you've failed a check, owning it calmly and showing what you fixed usually lands far better than avoiding the topic. Airlines check training records, so honesty is essential.",
+  },
+  {
+    id: 95,
+    category: "Handling Mistakes",
+    question: "Tell me about a time you had to admit you didn't know something.",
+    teaser: "Tests humility and whether you seek help instead of guessing.",
+    howToAnswer:
+      "Describe a situation where not knowing actually mattered: an unfamiliar procedure, an aircraft system question, local airport rules or a regulatory point. Explain how you recognised the gap instead of bluffing, who or what you turned to (the captain, manuals, dispatch, ATC) and how you resolved it. Close with how you filled the gap for the future. The panel is listening for a pilot who says 'I'm not sure, let me check' under pressure, because guessing is where accidents start. Avoid examples where admitting ignorance came only after something went wrong.",
+  },
+  {
+    id: 96,
+    category: "Handling Mistakes",
+    question: "Describe a decision you made that you would make differently today.",
+    teaser: "Checks reflective judgement and whether experience has changed how you think.",
+    howToAnswer:
+      "Pick a decision that was reasonable at the time but that you now see differently with more experience, such as a weather call, a fuel decision, or how you handled a crew situation. Explain your reasoning then, honestly, and what you know now that you didn't. The strongest answers show a change in judgement, not just in knowledge: how you now weigh risk, time pressure or input from others. Avoid choosing a decision that was clearly reckless, and avoid one so minor it sounds like you're dodging the question.",
+  },
+  {
+    id: 97,
+    category: "Safety Culture",
+    question: "What does a just culture mean to you, and how have you seen it in practice?",
+    teaser: "Checks that you understand the difference between honest error and recklessness.",
+    howToAnswer:
+      "Start with a clear definition: a just culture encourages honest reporting of errors and hazards without fear of punishment, while still holding people accountable for reckless behaviour or wilful violations. Then make it real with an example you saw or were part of: a report that led to a procedural fix, a manager who responded well to an admitted error, or a time a lack of just culture led people to hide problems. Show you understand why it matters: the organisation only learns about risks if people feel safe reporting them.",
+  },
+  {
+    id: 98,
+    category: "Safety Culture",
+    question: "Tell me about a time you challenged a procedure or practice because you believed it was unsafe.",
+    teaser: "Shows initiative and how you raise concerns through the proper channels.",
+    howToAnswer:
+      "Describe the practice clearly and why you believed it carried risk, using facts rather than feelings. Explain how you raised it: with whom, through which channel (safety report, chief pilot, standards department) and how you presented evidence or alternatives. Cover the outcome honestly, even if the practice didn't change, and what you did in the meantime to manage the risk yourself. Interviewers look for a pilot who speaks up constructively, uses the system, and doesn't create workarounds of their own.",
+  },
+  {
+    id: 99,
+    category: "Safety Culture",
+    question: "Have you ever seen a colleague break a rule or cut a corner? What did you do?",
+    teaser: "Tests integrity and whether you'll act when it's uncomfortable.",
+    howToAnswer:
+      "Choose an example where the shortcut had real safety relevance, such as skipped checks, duty time pressure or a rushed walkaround. Explain how you approached it: usually directly and privately first, using a non-accusatory question, then escalating through the proper channel if it continued or was serious. Show that you understood the pressures behind it without excusing it. The panel wants to hear that you'll act even when it's socially awkward, and that you know the difference between a coaching conversation and a matter for the safety department.",
+  },
+  {
+    id: 100,
+    category: "Safety Culture",
+    question: "How do you manage fatigue, and have you ever declared yourself unfit to fly?",
+    teaser: "Fatigue honesty is a core safety-culture marker for airline operations.",
+    howToAnswer:
+      "Explain your practical fatigue management: sleep planning around early starts and night flights, rest strategies on layovers, and how you recognise your own warning signs. If you have declared yourself unfit (fatigue, illness or personal circumstances), describe it calmly: how you decided, how you communicated it and how the company responded. If you haven't, describe clearly when you would and why it's a professional duty rather than a weakness. Airlines want pilots who protect the operation from their own limitations.",
+  },
+  {
+    id: 101,
+    category: "Safety Culture",
+    question: "Describe how you use threat and error management in your day-to-day flying.",
+    teaser: "Asks you to show TEM as a working habit, not a memorised definition.",
+    howToAnswer:
+      "Briefly define threat and error management, then move quickly to how you actually apply it: identifying threats in the briefing (weather, terrain, NOTAMs, fatigue, unfamiliar airports, crew experience), stating countermeasures out loud, and monitoring for errors and undesired aircraft states during the flight. Give one concrete example where an anticipated threat materialised and your plan worked, or an error was trapped early because of how you set up the flight. Showing TEM as a habit is far stronger than reciting the model.",
+  },
+  {
+    id: 102,
+    category: "Safety Culture",
+    question: "What would you do if you were under pressure from management to fly when you weren't comfortable?",
+    teaser: "Tests whether your safety standards hold up under authority pressure.",
+    howToAnswer:
+      "Show a calm, firm and professional approach. Explain that you'd state your specific concern clearly with facts (weather, limits, aircraft status, fitness), listen to the other side in case information was missing, and refer to regulations and the operations manual as the objective standard. If the concern remained valid, you wouldn't fly and would document it through the proper channel. If you have a real example, use it. The panel wants to know the pilot's authority and the company's rules will hold up, while seeing that you stay respectful and solution-focused rather than confrontational.",
+  },
+  {
+    id: 103,
+    category: "Motivation & Fit",
+    question: "What do you know about our airline?",
+    teaser: "Shows whether you've researched the company beyond its homepage.",
+    howToAnswer:
+      "Go beyond the obvious facts. Cover the fleet and any upcoming changes, the route network and growth plans, the hub and its operating environment, the company's culture and values, and recent news. Then connect two or three of those points to yourself: why that fleet, network or culture suits your experience and goals. Avoid reading out statistics without a point, and never get facts wrong. Panels notice when a candidate has only looked at the careers page.",
+  },
+  {
+    id: 104,
+    category: "Motivation & Fit",
+    question: "Why are you leaving your current employer?",
+    teaser: "Look forward to the new role; never run down your current company.",
+    howToAnswer:
+      "Keep this positive and forward-looking: what you're moving toward (bigger aircraft, a wider network, a career path, international operations, a company culture you value) rather than what you're escaping. If there are real problems at your current employer, don't air them. A short neutral acknowledgement is enough if asked directly. Show gratitude for what your current role taught you. Interviewers worry that someone who criticises one employer will criticise the next.",
+  },
+  {
+    id: 105,
+    category: "Motivation & Fit",
+    question: "How would you handle relocating to a new country and lifestyle?",
+    teaser: "Gulf and international carriers want evidence you will settle and stay.",
+    howToAnswer:
+      "Show that you've thought this through realistically: the climate, the cost of living, being away from extended family, the roster pattern and life in the base city. Mention any relevant experience, such as living or working abroad, remote postings or long rotations, and explain how your family situation supports the move if that applies. Interviewers want to know you won't resign within a year, so concrete plans and research reassure them far more than enthusiasm alone.",
+  },
+  {
+    id: 106,
+    category: "Motivation & Fit",
+    question: "Why should we hire you over the other candidates?",
+    teaser: "Make two or three specific claims and back each with evidence.",
+    howToAnswer:
+      "Avoid generic claims like 'I'm a hard worker'. Choose two or three strengths that matter to this airline, such as relevant aircraft or multi-crew experience, operational exposure (challenging weather, remote operations, high workload), and qualities like reliability, teamwork or calm decision-making. Back each one with a brief, specific example. Finish by tying it to what the airline needs right now. Confident and concise beats long and boastful; the panel should leave with a clear picture of what you bring.",
+  },
+  {
+    id: 107,
+    category: "Motivation & Fit",
+    question: "What do you think will be the most challenging part of this role for you?",
+    teaser: "Shows self-awareness and a real plan to handle the challenge.",
+    howToAnswer:
+      "Name a genuine, credible challenge, such as transitioning to a new type, a much larger operation, multicultural crews, long-haul fatigue, or living away from family. Avoid fake challenges that are really strengths. Then explain specifically how you'll prepare for or manage it: study plans, mentors, lifestyle adjustments, or experience that has prepared you. The panel wants evidence that you've thought realistically about the job, not that you believe it will be easy.",
+  },
+  {
+    id: 108,
+    category: "Motivation & Fit",
+    question: "What would you do if you were not offered a command upgrade when you expected one?",
+    teaser: "Tests patience, maturity and long-term commitment to the company.",
+    howToAnswer:
+      "Show maturity: you'd ask for feedback on where you fall short, put together a concrete development plan, and keep performing well in the meantime. Make clear that you understand upgrades depend on seniority, company needs and assessment, not on personal expectations. Avoid any hint of resentment or of looking elsewhere at the first setback. A strong answer shows you're committed for the long term and treat disappointment as a chance to develop.",
+  },
+  {
+    id: 109,
+    category: "Cross-Cultural Understanding",
+    question: "Tell me about a time a language barrier affected communication with a crewmember or ATC. How did you handle it?",
+    teaser: "Shows you can protect clarity and safety when language gets in the way.",
+    howToAnswer:
+      "Choose a specific event: a heavy accent on frequency, non-standard phraseology, or a crewmember whose first language differed from yours. Explain the risk it created and exactly what you did: using standard phraseology, slowing down, asking for read-backs, confirming critical items like clearances and numbers, and avoiding idioms and slang. Close with what you now do routinely as a result. Interviewers listen for respect toward the other person along with firm insistence on clarity where safety depends on it.",
+  },
+  {
+    id: 110,
+    category: "Cross-Cultural Understanding",
+    question: "How would you work with a captain whose communication style is very different from yours?",
+    teaser: "Tests adaptability and CRM across differences in culture and hierarchy.",
+    howToAnswer:
+      "Acknowledge that style differences are normal, especially in multinational crews: some captains are very direct, others expect more formality or deference. Explain how you'd adapt: observing early in the flight, matching their level of formality, and being explicit in briefings so nothing depends on unstated assumptions. Then make clear that safety communication doesn't change: if something is wrong you'd use clear, assertive escalation however the captain prefers to communicate. A real example makes this much stronger.",
+  },
+  {
+    id: 111,
+    category: "Cross-Cultural Understanding",
+    question: "Describe a time you made a cultural mistake or misunderstanding. What did you learn?",
+    teaser: "Humility and learning matter more here than having a perfect record.",
+    howToAnswer:
+      "Pick a real, low-stakes example: an assumption, a gesture, humour that didn't translate, or a misread of hierarchy or personal space. Explain how you realised it, how you handled it (usually an apology and curiosity rather than defensiveness) and what you changed afterward. Panels at international carriers appreciate candidates who are honest about the learning curve; claiming you've never made a cultural mistake sounds unrealistic.",
+  },
+  {
+    id: 112,
+    category: "Cross-Cultural Understanding",
+    question: "How would you handle a passenger or colleague whose cultural expectations conflicted with company procedures?",
+    teaser: "Balances respect for culture with firm, consistent application of procedures.",
+    howToAnswer:
+      "Show both respect and firmness. Explain that you'd try to understand the expectation behind the behaviour, explain the procedure politely and clearly (including why it exists, especially for safety rules), and look for an acceptable alternative within the rules where one exists. Procedures that exist for safety are not negotiable, and that should be clear. Mention involving the cabin crew or senior crewmember where appropriate, and staying calm and respectful throughout. A real example from customer-facing or crew experience strengthens this a lot.",
+  },
+  {
+    id: 113,
+    category: "Cross-Cultural Understanding",
+    question: "What would you do to help a new crewmember from a different background feel part of the team?",
+    teaser: "Looks for inclusive leadership and a team-first mindset.",
+    howToAnswer:
+      "Describe practical, specific actions: a proper introduction and briefing, asking about their experience instead of assuming, explaining local or company norms without condescension, and checking in during and after the flight. If you have a real example of being the newcomer yourself or helping someone settle in, use it. Connect it back to safety: crewmembers who feel included are more likely to speak up, which is the point of CRM.",
+  },
 ];

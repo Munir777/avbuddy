@@ -210,6 +210,19 @@ function InterviewCategoryPage({ slug, navigate }: { slug: string; navigate: Nav
           </div>
         </div>
       ))}
+      <h2 className="lib__card-title" style={{ marginTop: 28 }}>
+        More pilot interview question categories
+      </h2>
+      <div className="lib__grid">
+        {interviewCategories()
+          .filter((c) => c.slug !== cat.slug)
+          .map((c) => (
+            <Link key={c.slug} to={`/interview-prep/${c.slug}`} navigate={navigate} className="lib__card">
+              <div className="lib__card-title">{c.name}</div>
+              <div className="lib__card-meta">{c.questions.length} questions</div>
+            </Link>
+          ))}
+      </div>
       <CrossLinks navigate={navigate} />
       <Cta />
     </>
