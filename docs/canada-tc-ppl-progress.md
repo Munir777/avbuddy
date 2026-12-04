@@ -2,17 +2,17 @@
 
 Running log so work can resume in a new session. Update this file with every batch.
 
-## Status (last updated 2026-12-04, after batch 6)
+## Status (last updated 2026-12-04, after batch 7)
 
 - **Subject:** `Canada TC PPL` — 4 systems that mirror Transport Canada's PPL written exam (TP 12880, 6th ed., May 2025) mandatory sections.
-- **Total:** 745 questions, 58 with original SVG diagrams.
+- **Total:** 787 questions, 71 with original SVG diagrams.
 
 | Section (system name) | Questions |
 |---|---|
 | Air Law and Procedures | 174 |
-| Navigation and Radio Aids | 164 |
-| Meteorology | 190 |
-| Aeronautics - General Knowledge | 217 |
+| Navigation and Radio Aids | 183 |
+| Meteorology | 198 |
+| Aeronautics - General Knowledge | 232 |
 
 ### Batches committed
 
@@ -26,13 +26,14 @@ Running log so work can resume in a new session. Update this file with every bat
 | 4 | 2026-12-04 | 90 | Chart excerpt A–B, compass correction card, airspace cross-section, takeoff performance table, METAR/TAF drills |
 | 5 | 2026-12-04 | 80 | Two-leg route chart, drift-line diagram, wind triangles, NOTAM/CFS reading |
 | 6 | 2026-12-04 | 80 | CG envelope chart, crosswind component chart, E6B/conversions, fronts, emergencies |
+| 7 | 2026-12-04 | 42 | 13 diagram questions (three-pointer altimeters, density altitude chart, VFR nav log, heading indicator) + ADF/DME, FB details, whiteout/flat light, human factors (AIR 3: vision, scuba, cannabis, pregnancy, immunizations). No Air Law this batch |
 
 ## Files
 
 - Questions: `src/data/categories/canada-tc-ppl/`
   - `air-law.ts`, `navigation.ts`, `meteorology.ts`, `aeronautics-general-knowledge.ts` (batch 1)
-  - `<section>-2.ts` … `<section>-6.ts` (batches 2–6)
-  - `diagram-questions.ts` (batch 3 diagram set, mixed sections)
+  - `<section>-2.ts` … `<section>-6.ts` (batches 2–6); `navigation-7.ts`, `meteorology-7.ts`, `aeronautics-general-knowledge-7.ts` (batch 7, no air-law-7)
+  - `diagram-questions.ts` (batch 3 diagram set) and `diagram-questions-2.ts` (batch 7 diagram set), mixed sections
 - Subject wiring: `src/data/subjects/canada-tc-ppl.ts` — **always APPEND new batches at the end**. Question IDs are assigned by position across the whole bank, so inserting anywhere else shifts IDs and breaks users' saved progress/bookmarks.
 - Diagrams: `public/diagrams/ppl-*.svg` — original illustrations drawn for AvBuddy (Python-generated SVG). Never copy NAV CANADA / TC chart images.
 - Registration points already done (no need to repeat): `src/data/index.ts`, `src/data/bank.ts`, `src/data/meta.ts` (subject meta + system colours), `src/data/licensing.ts` (`canada/ppl`), `src/lib/library.ts` (SEO).
@@ -62,7 +63,8 @@ Running log so work can resume in a new session. Update this file with every bat
 
 ## Ideas / next steps
 
-- Navigation is still the smallest section; more chart work (VNC-style symbols, more route legs), E6B problems.
+- Air Law got nothing in batch 7, so do it next. Topics already well covered: 1-in-60 drills, fog types, FB decoding, wind shear, scuba (no-deco), blood donation, anaesthetics. Run the difflib duplicate check before committing.
+- Navigation is still smallish; more chart work (VNC-style symbols, more route legs), E6B problems.
 - "Retry weakest sections" quiz button on the PPAER results screen.
 - Remaining gap topics: more Human Factors (TP 12863 handbook), winter ops (TC AIM AIR 2.12), more GFA-style diagrams (turbulence areas, TAF timeline).
 - Watch for diminishing returns: when new questions start re-testing the same facts, say so honestly rather than padding.

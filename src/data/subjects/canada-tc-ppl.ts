@@ -24,6 +24,10 @@ import { CANADA_TC_PPL_AIR_LAW_6_QUESTIONS } from "../categories/canada-tc-ppl/a
 import { CANADA_TC_PPL_NAVIGATION_6_QUESTIONS } from "../categories/canada-tc-ppl/navigation-6";
 import { CANADA_TC_PPL_METEOROLOGY_6_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-6";
 import { CANADA_TC_PPL_AERONAUTICS_6_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-6";
+import { CANADA_TC_PPL_NAVIGATION_7_QUESTIONS } from "../categories/canada-tc-ppl/navigation-7";
+import { CANADA_TC_PPL_METEOROLOGY_7_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-7";
+import { CANADA_TC_PPL_AERONAUTICS_7_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-7";
+import { CANADA_TC_PPL_DIAGRAM_2_QUESTIONS } from "../categories/canada-tc-ppl/diagram-questions-2";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -66,6 +70,11 @@ const questions: Question[] = [
   ...CANADA_TC_PPL_NAVIGATION_6_QUESTIONS,
   ...CANADA_TC_PPL_METEOROLOGY_6_QUESTIONS,
   ...CANADA_TC_PPL_AERONAUTICS_6_QUESTIONS,
+  // Batch 7 (altimeter faces, density altitude chart, nav log, HI)
+  ...CANADA_TC_PPL_NAVIGATION_7_QUESTIONS,
+  ...CANADA_TC_PPL_METEOROLOGY_7_QUESTIONS,
+  ...CANADA_TC_PPL_AERONAUTICS_7_QUESTIONS,
+  ...CANADA_TC_PPL_DIAGRAM_2_QUESTIONS,
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 
 export default questions;
