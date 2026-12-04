@@ -33,7 +33,7 @@ export const SUBJECT_META: Record<string, SubjectMeta> = {
   },
   "Canada TC PPL": {
     label: "Canada TC PPL",
-    blurb: "Transport Canada Private Pilot Licence written-exam questions: air law, navigation and radio aids, and meteorology, with CARs / TC AIM references.",
+    blurb: "Transport Canada Private Pilot Licence written-exam questions: air law, navigation and radio aids, meteorology, and aeronautics general knowledge, with CARs / TC AIM references.",
     accent: "#d9785f",
   },
 };
@@ -104,8 +104,9 @@ export const SYSTEM_COLORS: Record<string, SystemColor> = {
   "Flight Planning": { fg: "#D9A05F", bg: "#3A2810" },
   "Radio Communications and Aids to Navigation": { fg: "#5FC4A6", bg: "#0D2E24" },
   // Canada TC PPL subject -- reuses "Air Law and Procedures" (TC ATPL) and
-  // "Meteorology" (ATPL GK) colors above; only this name is new.
+  // "Meteorology" (ATPL GK) colors above; only these names are new.
   "Navigation and Radio Aids": { fg: "#5FB4D9", bg: "#12283A" },
+  "Aeronautics - General Knowledge": { fg: "#C4A05F", bg: "#33280F" },
 };
 
 export const DEFAULT_SYSTEM_COLOR: SystemColor = { fg: "#8FA68E", bg: "#1a2620" };
