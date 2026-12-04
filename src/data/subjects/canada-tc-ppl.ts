@@ -7,6 +7,11 @@ import { CANADA_TC_PPL_AIR_LAW_2_QUESTIONS } from "../categories/canada-tc-ppl/a
 import { CANADA_TC_PPL_NAVIGATION_2_QUESTIONS } from "../categories/canada-tc-ppl/navigation-2";
 import { CANADA_TC_PPL_METEOROLOGY_2_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-2";
 import { CANADA_TC_PPL_AERONAUTICS_2_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-2";
+import { CANADA_TC_PPL_AIR_LAW_3_QUESTIONS } from "../categories/canada-tc-ppl/air-law-3";
+import { CANADA_TC_PPL_NAVIGATION_3_QUESTIONS } from "../categories/canada-tc-ppl/navigation-3";
+import { CANADA_TC_PPL_METEOROLOGY_3_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-3";
+import { CANADA_TC_PPL_AERONAUTICS_3_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-3";
+import { CANADA_TC_PPL_DIAGRAM_QUESTIONS } from "../categories/canada-tc-ppl/diagram-questions";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -27,6 +32,12 @@ const questions: Question[] = [
   ...CANADA_TC_PPL_NAVIGATION_2_QUESTIONS,
   ...CANADA_TC_PPL_METEOROLOGY_2_QUESTIONS,
   ...CANADA_TC_PPL_AERONAUTICS_2_QUESTIONS,
+  // Batch 3, plus diagram questions (original SVGs in public/diagrams/ppl-*)
+  ...CANADA_TC_PPL_AIR_LAW_3_QUESTIONS,
+  ...CANADA_TC_PPL_NAVIGATION_3_QUESTIONS,
+  ...CANADA_TC_PPL_METEOROLOGY_3_QUESTIONS,
+  ...CANADA_TC_PPL_AERONAUTICS_3_QUESTIONS,
+  ...CANADA_TC_PPL_DIAGRAM_QUESTIONS,
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 
 export default questions;
