@@ -1,4 +1,5 @@
 import type { Question } from "../types";
+import { gradeOfficialExam, type OfficialExamFormat } from "../lib/exam";
 
 interface ExamResultItem {
   question: Question;
@@ -10,24 +11,80 @@ interface ExamResultsProps {
   items: ExamResultItem[];
   passThresholdPct: number;
   onNewExam: () => void;
+  // When set, the exam was taken in a regulator's format and is graded by
+  // its rules (overall mark plus a mark per section).
+  official?: OfficialExamFormat | null;
 }
 
-export default function ExamResults({ items, passThresholdPct, onNewExam }: ExamResultsProps) {
+export default function ExamResults({ items, passThresholdPct, onNewExam, official }: ExamResultsProps) {
   const total = items.length;
   const correctCount = items.filter((i) => i.correct).length;
   const pct = total === 0 ? 0 : Math.round((correctCount / total) * 100);
-  const passed = pct >= passThresholdPct;
+  const grade = official
+    ? gradeOfficialExam(
+        official,
+        items.map((i) => ({ system: i.question.system, correct: i.correct }))
+      )
+    : null;
+  const passed = grade ? grade.verdict === "pass" : pct >= passThresholdPct;
+  const verdictLabel = grade
+    ? grade.verdict === "pass"
+      ? "PASS"
+      : grade.verdict === "partial"
+        ? "PARTIAL PASS"
+        : "FAIL"
+    : passed
+      ? "PASS"
+      : "FAIL";
+  const failedSections = grade ? grade.sections.filter((s) => !s.passed) : [];
   const missed = items.filter((i) => !i.correct);
 
   return (
     <div className="card results">
       <div className={"exam-verdict" + (passed ? " exam-verdict--pass" : " exam-verdict--fail")}>
-        {passed ? "PASS" : "FAIL"}
+        {verdictLabel}
       </div>
       <div className="results__pct">{pct}%</div>
       <div className="results__score">
-        {correctCount} / {total} correct · pass mark {passThresholdPct}%
+        {correctCount} / {total} correct · pass mark {grade ? official!.passPct : passThresholdPct}%
+        {grade && <> overall and {official!.sectionPassPct}% per section</>}
       </div>
+
+      {grade && official && (
+        <div className="exam-sections exam-sections--results">
+          {grade.sections.map((s) => (
+            <div key={s.section.system} className="exam-sections__result">
+              <div className="progress__row-top">
+                <span>{s.section.label}</span>
+                <span className={"progress__row-count" + (s.passed ? "" : " exam-sections__fail")}>
+                  {s.correct}/{s.total} · {s.pct}% {s.passed ? "✓" : "✗"}
+                </span>
+              </div>
+              <div className="progress__bar">
+                <div
+                  className="progress__bar-fill"
+                  style={{
+                    width: `${s.pct}%`,
+                    background: s.passed ? "var(--accent)" : "var(--danger)",
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+          <p className="exam-sections__verdict">
+            {grade.verdict === "pass" &&
+              "You met the overall mark and every section mark. On the real exam, that's a pass."}
+            {grade.verdict === "partial" &&
+              `Overall mark met, but ${failedSections
+                .map((s) => s.section.label)
+                .join(" and ")} came in under ${official.sectionPassPct}%. On the real exam that's a partial pass: you'd write a supplementary exam for ${
+                failedSections.length === 1 ? "that section" : "those sections"
+              }.`}
+            {grade.verdict === "fail" &&
+              `Under ${official.passPct}% overall. On the real exam you'd have to rewrite the whole exam. Focus on the weakest sections below first.`}
+          </p>
+        </div>
+      )}
 
       <div className="card__actions" style={{ marginTop: 24, justifyContent: "center" }}>
         <button className="btn-primary" onClick={onNewExam}>

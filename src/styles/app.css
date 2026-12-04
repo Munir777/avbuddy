@@ -1911,3 +1911,42 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Official-format exams (e.g. TC PPL / PPAER) ---- */
+.exam-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exam-sections__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 3px;
+  background: var(--panel-flat);
+}
+
+.exam-sections__count {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-sections--results {
+  text-align: left;
+  gap: 13px;
+  margin: 22px 0 4px;
+}
+
+.exam-sections__fail {
+  color: var(--danger-text);
+}
+
+.exam-sections__verdict {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  margin: 4px 0 0;
+}

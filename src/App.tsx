@@ -28,7 +28,14 @@ import {
   recordFreeStudyQuestionSeen,
 } from "./lib/freeTier";
 import { getBookmarkedIds, toggleBookmark } from "./lib/bookmarks";
-import { EXAM_LENGTH_OPTIONS, EXAM_PASS_THRESHOLD, EXAM_SECONDS_PER_QUESTION } from "./lib/exam";
+import {
+  EXAM_LENGTH_OPTIONS,
+  EXAM_PASS_THRESHOLD,
+  EXAM_SECONDS_PER_QUESTION,
+  OFFICIAL_EXAM_FORMATS,
+  officialFormatAvailable,
+  type OfficialExamFormat,
+} from "./lib/exam";
 import AccountBar from "./components/AccountBar";
 import SignInModal from "./components/SignInModal";
 import AccountGate from "./components/AccountGate";
@@ -559,6 +566,19 @@ export default function App() {
   // same as a real test.
   const [examAnswers, setExamAnswers] = useState<(number | null)[]>([]);
   const [examSecondsRemaining, setExamSecondsRemaining] = useState(0);
+  // Regulator-format exam (e.g. TC PPL "PPAER"): on by default for subjects
+  // that have one. examRunFormat records the format the running/finished
+  // exam actually used, so results are graded by the right rules.
+  const [examOfficial, setExamOfficial] = useState(true);
+  const [examRunFormat, setExamRunFormat] = useState<OfficialExamFormat | null>(null);
+  const officialFormat: OfficialExamFormat | undefined = OFFICIAL_EXAM_FORMATS[subject];
+  const officialAvailable = useMemo(() => {
+    if (!officialFormat) return false;
+    const counts: Record<string, number> = {};
+    for (const q of subjectQuestions) counts[q.system] = (counts[q.system] ?? 0) + 1;
+    return officialFormatAvailable(officialFormat, counts);
+  }, [officialFormat, subjectQuestions]);
+  const useOfficial = !!officialFormat && officialAvailable && examOfficial;
 
   const examCandidatePool = useMemo(
     () => (examSystem === "All" ? subjectQuestions : subjectQuestions.filter((q) => q.system === examSystem)),
@@ -581,6 +601,22 @@ export default function App() {
   );
 
   function startExam() {
+    if (useOfficial && officialFormat) {
+      // Draw each section's quota at random, keeping sections in the
+      // official order (as on the real paper).
+      const drawn = officialFormat.sections.flatMap((sec) =>
+        shuffle(subjectQuestions.filter((q) => q.system === sec.system)).slice(0, sec.count)
+      );
+      setExamRunFormat(officialFormat);
+      setExamQuestions(drawn.map(shuffleOptions));
+      setExamIndex(0);
+      setExamSelected(null);
+      setExamAnswers(new Array(drawn.length).fill(null));
+      setExamSecondsRemaining(officialFormat.timeLimitSeconds);
+      setExamPhase("active");
+      return;
+    }
+    setExamRunFormat(null);
     const len = Math.min(examLength, examCandidatePool.length);
     const drawn = shuffle(examCandidatePool).slice(0, len);
     setExamQuestions(drawn.map(shuffleOptions));
@@ -975,6 +1011,10 @@ export default function App() {
             length={Math.min(examLength, Math.max(examAvailableCount, 1))}
             onLengthChange={setExamLength}
             onStart={startExam}
+            officialFormat={officialFormat}
+            officialAvailable={officialAvailable}
+            official={examOfficial}
+            onOfficialChange={setExamOfficial}
           />
         )}
 
@@ -999,6 +1039,7 @@ export default function App() {
             items={examResultItems}
             passThresholdPct={Math.round(EXAM_PASS_THRESHOLD * 100)}
             onNewExam={examNewExam}
+            official={examRunFormat}
           />
         )}
 
