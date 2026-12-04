@@ -20,6 +20,10 @@ import { CANADA_TC_PPL_AIR_LAW_5_QUESTIONS } from "../categories/canada-tc-ppl/a
 import { CANADA_TC_PPL_NAVIGATION_5_QUESTIONS } from "../categories/canada-tc-ppl/navigation-5";
 import { CANADA_TC_PPL_METEOROLOGY_5_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-5";
 import { CANADA_TC_PPL_AERONAUTICS_5_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-5";
+import { CANADA_TC_PPL_AIR_LAW_6_QUESTIONS } from "../categories/canada-tc-ppl/air-law-6";
+import { CANADA_TC_PPL_NAVIGATION_6_QUESTIONS } from "../categories/canada-tc-ppl/navigation-6";
+import { CANADA_TC_PPL_METEOROLOGY_6_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-6";
+import { CANADA_TC_PPL_AERONAUTICS_6_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-6";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -28,6 +32,7 @@ import { CANADA_TC_PPL_AERONAUTICS_5_QUESTIONS } from "../categories/canada-tc-p
 //
 // Sections follow the four mandatory subject areas of Transport Canada's
 // PPL written-exam guide (TP 12880).
+// Progress log and conventions: docs/canada-tc-ppl-progress.md
 export const SUBJECT = "Canada TC PPL";
 
 const questions: Question[] = [
@@ -56,6 +61,11 @@ const questions: Question[] = [
   ...CANADA_TC_PPL_NAVIGATION_5_QUESTIONS,
   ...CANADA_TC_PPL_METEOROLOGY_5_QUESTIONS,
   ...CANADA_TC_PPL_AERONAUTICS_5_QUESTIONS,
+  // Batch 6 (CG envelope and crosswind chart diagrams included)
+  ...CANADA_TC_PPL_AIR_LAW_6_QUESTIONS,
+  ...CANADA_TC_PPL_NAVIGATION_6_QUESTIONS,
+  ...CANADA_TC_PPL_METEOROLOGY_6_QUESTIONS,
+  ...CANADA_TC_PPL_AERONAUTICS_6_QUESTIONS,
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 
 export default questions;
