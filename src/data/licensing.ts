@@ -77,6 +77,7 @@ export function findLicenseLevel(key: string): LicenseLevelInfo | undefined {
 export const LICENSING_QUESTION_SUBJECTS: Record<string, string> = {
   "us/atpl": "FAA ATP",
   "canada/atpl": "Canada TC ATPL",
+  "canada/ppl": "Canada TC PPL",
 };
 
 export function findLicensingQuestionSubject(authorityKey: string, levelKey: string): string | undefined {

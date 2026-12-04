@@ -22,6 +22,7 @@ const SUBJECT_LOADERS: Record<string, () => Promise<{ default: Question[] }>> = 
   "737 MAX 8": () => import("./subjects/b737-max-8"),
   "FAA ATP": () => import("./subjects/faa-atp"),
   "Canada TC ATPL": () => import("./subjects/canada-tc-atpl"),
+  "Canada TC PPL": () => import("./subjects/canada-tc-ppl"),
 };
 
 export const ALL_QUESTION_IDS: number[] = Array.from({ length: TOTAL_QUESTIONS }, (_, i) => i + 1);

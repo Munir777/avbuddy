@@ -129,6 +129,13 @@ const SUBJECT_SEO: Record<string, SubjectSeo> = {
     shortTagline: "TC ATPL Exam Prep",
     refs: "explanations and CARs / TC AIM references",
   },
+  "Canada TC PPL": {
+    short: "TC PPL",
+    bankName: "Transport Canada PPL Practice Questions",
+    tagline: "Private Pilot Licence Written Exam Prep",
+    shortTagline: "TC PPL Exam Prep",
+    refs: "explanations and CARs / TC AIM references",
+  },
 };
 
 export function subjectSeo(subjectName: string): SubjectSeo {

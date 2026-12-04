@@ -3,7 +3,7 @@ import type { SystemColor, SubjectMeta } from "../types";
 // Lightweight subject/colour metadata -- no question data, so it can be
 // imported anywhere without pulling the question bank into that chunk.
 
-export const SUBJECTS: string[] = ["A320 Systems", "ATPL General Knowledge", "737 MAX 8", "FAA ATP", "Canada TC ATPL"];
+export const SUBJECTS: string[] = ["A320 Systems", "ATPL General Knowledge", "737 MAX 8", "FAA ATP", "Canada TC ATPL", "Canada TC PPL"];
 
 export const SUBJECT_META: Record<string, SubjectMeta> = {
   "A320 Systems": {
@@ -30,6 +30,11 @@ export const SUBJECT_META: Record<string, SubjectMeta> = {
     label: "Canada TC ATPL",
     blurb: "Transport Canada SARON/SAMRA written-exam questions: CARs, TC AIM procedures, aircraft systems, meteorology, and flight planning, with regulation references.",
     accent: "#c4423b",
+  },
+  "Canada TC PPL": {
+    label: "Canada TC PPL",
+    blurb: "Transport Canada Private Pilot Licence written-exam questions: air law, navigation and radio aids, and meteorology, with CARs / TC AIM references.",
+    accent: "#d9785f",
   },
 };
 
@@ -98,6 +103,9 @@ export const SYSTEM_COLORS: Record<string, SystemColor> = {
   "Theory of Flight": { fg: "#9F8FD9", bg: "#1A163A" },
   "Flight Planning": { fg: "#D9A05F", bg: "#3A2810" },
   "Radio Communications and Aids to Navigation": { fg: "#5FC4A6", bg: "#0D2E24" },
+  // Canada TC PPL subject -- reuses "Air Law and Procedures" (TC ATPL) and
+  // "Meteorology" (ATPL GK) colors above; only this name is new.
+  "Navigation and Radio Aids": { fg: "#5FB4D9", bg: "#12283A" },
 };
 
 export const DEFAULT_SYSTEM_COLOR: SystemColor = { fg: "#8FA68E", bg: "#1a2620" };
