@@ -2,8 +2,8 @@ import type { Question } from "../../../types";
 
 const SYSTEM = "Meteorology";
 
-// Canada TC PPL -- Meteorology batch 7: cloud base from the spread, FB
-// forecast details, whiteout and flat light, Buys Ballot's law in flight,
+// Canada TC PPL -- Meteorology batch 7: TAF validity, VC qualifier, FB
+// forecast details, flat light, Buys Ballot's law in flight,
 // increasing-headwind shear. Original questions; facts from the TC AIM
 // (MET 1.3.7, AIR 2.12.7) and standard meteorology theory.
 
@@ -11,17 +11,17 @@ export const CANADA_TC_PPL_METEOROLOGY_7_QUESTIONS: Question[] = [
   {
     id: 1,
     system: SYSTEM,
-    q: "The surface temperature is 20°C and the dew point is 15°C. The base of cumulus clouds forming from surface heating is likely to be about",
+    q: "A TAF with a validity period of 1100Z to 2300Z is issued at 1040Z. It is considered valid from",
     options: [
-      "500 ft AGL.",
-      "2 000 ft AGL.",
-      "5 000 ft AGL.",
-      "1 000 ft AGL.",
+      "1100Z.",
+      "1040Z, when it was issued.",
+      "1200Z, the first full hour.",
+      "the time the previous TAF expires.",
     ],
     answer: 1,
     explain:
-      "Rising unsaturated air cools at about 3°C per 1 000 ft while the dew point falls about 0.5°C per 1 000 ft, so the spread closes at roughly 2.5°C per 1 000 ft (about 400 ft per °C). A 5°C spread gives a base near 2 000 ft AGL.",
-    reference: "TP 12880 Meteorology: lapse rates, cloud formation",
+      "A TAF is valid from the moment it is issued (about 20 minutes before the stated period) until it is amended, replaced by the next scheduled TAF, or the period ends without a new one. The maximum validity period is 30 hours.",
+    reference: "TC AIM MET 7.3",
   },
   {
     id: 2,
@@ -71,17 +71,17 @@ export const CANADA_TC_PPL_METEOROLOGY_7_QUESTIONS: Question[] = [
   {
     id: 5,
     system: SYSTEM,
-    q: "Whiteout, in the meteorological sense, is",
+    q: "In a Canadian METAR, the qualifier 'VC' (as in VCSH) means the phenomenon is",
     options: [
-      "a layer of fog lying over snow-covered ground in calm air.",
-      "glare off snow.",
-      "snow falling heavily enough to reduce visibility below 1 SM.",
-      "a uniform white glow from blowing snow.",
+      "at the station itself.",
+      "within 5 SM of the station, but not at the station.",
+      "between 5 and 10 NM from the centre of the runways.",
+      "forecast, but not yet observed.",
     ],
-    answer: 3,
+    answer: 1,
     explain:
-      "In whiteout, the pilot is surrounded by blowing snow that produces a uniform white glow: no shadows, no horizon and no clouds can be seen, and all depth and orientation cues are lost. The same effect in dust or sand is called brownout.",
-    reference: "TC AIM AIR 2.12.7",
+      "In a METAR, VC means observed within 5 SM but not at the station. The TAF meaning differs slightly: between 5 and 10 NM from the centre of the runway complex.",
+    reference: "TC AIM MET 7.3",
   },
   {
     id: 6,

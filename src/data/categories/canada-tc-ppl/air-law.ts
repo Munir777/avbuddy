@@ -810,18 +810,17 @@ export const CANADA_TC_PPL_AIR_LAW_QUESTIONS: Question[] = [
   {
     id: 54,
     system: SYSTEM,
-    q: "A private pilot may receive reimbursement from passengers for a flight only if",
+    q: "A private pilot who owns the aircraft takes friends on a sightseeing flight. Under CAR 401.28, the pilot may accept money from the passengers",
     options: [
-      "each passenger pays a fixed fee agreed before the flight that also covers the pilot's time.",
-      "the pilot holds a night rating, at least 100 hours as PIC, and has passenger recency.",
-      "the passengers are members of the same flying club and that club owns the aircraft used.",
-      "the costs are shared pro rata with the pilot and cover only fuel, oil, airport fees and aircraft rental.",
+      "as a fixed fee per seat that also pays for the pilot's time.",
+      "only after logging at least 100 hours as pilot-in-command.",
+      "to share only the costs of fuel, oil and fees charged against the aircraft for that flight.",
+      "to cover any aircraft cost, including insurance and maintenance, divided equally.",
     ],
-    answer: 3,
+    answer: 2,
     explain:
-      "A PPL holder may not be paid to fly, but may share certain costs. The pilot pays a proportional share, and only fuel, oil, airport fees (including landing and parking) and rental costs may be shared. Charging for the pilot's time would make it a commercial flight.",
-    reference: "CAR 401.28",
-    needsReview: true,
+      "A PPL holder may not fly for hire or reward. The exception for an owner or operator is narrow: the flight isn't for hire or reward, passengers are carried only incidentally, and money may come only from those passengers to share the costs of fuel, oil and fees charged against the aircraft for that flight (landing or parking fees, for example). Ownership costs like insurance and maintenance, or anything for the pilot's time, make it a paid flight.",
+    reference: "CAR 401.28(2)",
   },
   {
     id: 55,

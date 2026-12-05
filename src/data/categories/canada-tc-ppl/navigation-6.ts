@@ -92,7 +92,7 @@ export const CANADA_TC_PPL_NAVIGATION_6_QUESTIONS: Question[] = [
     ],
     answer: 1,
     explain:
-      "136 × 17 ÷ 60 ≈ 38.5 NM, about 39 NM.",
+      "Distance = ground speed × time (in hours): 136 × 17 ÷ 60 ≈ 38.5 NM, about 39 NM. A quick check: 136 kt is about 2.3 NM per minute, and 2.3 × 17 ≈ 39. 23 NM would take only about 10 minutes, and 80 NM about 35 minutes.",
     reference: "Navigation theory: time, speed and distance",
   },
   {

@@ -28,6 +28,14 @@ import { CANADA_TC_PPL_NAVIGATION_7_QUESTIONS } from "../categories/canada-tc-pp
 import { CANADA_TC_PPL_METEOROLOGY_7_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-7";
 import { CANADA_TC_PPL_AERONAUTICS_7_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-7";
 import { CANADA_TC_PPL_DIAGRAM_2_QUESTIONS } from "../categories/canada-tc-ppl/diagram-questions-2";
+import { CANADA_TC_PPL_AIR_LAW_8_QUESTIONS } from "../categories/canada-tc-ppl/air-law-8";
+import { CANADA_TC_PPL_NAVIGATION_8_QUESTIONS } from "../categories/canada-tc-ppl/navigation-8";
+import { CANADA_TC_PPL_METEOROLOGY_8_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-8";
+import { CANADA_TC_PPL_AERONAUTICS_8_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-8";
+import { CANADA_TC_PPL_AIR_LAW_9_QUESTIONS } from "../categories/canada-tc-ppl/air-law-9";
+import { CANADA_TC_PPL_NAVIGATION_9_QUESTIONS } from "../categories/canada-tc-ppl/navigation-9";
+import { CANADA_TC_PPL_METEOROLOGY_9_QUESTIONS } from "../categories/canada-tc-ppl/meteorology-9";
+import { CANADA_TC_PPL_AERONAUTICS_9_QUESTIONS } from "../categories/canada-tc-ppl/aeronautics-general-knowledge-9";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -75,6 +83,16 @@ const questions: Question[] = [
   ...CANADA_TC_PPL_METEOROLOGY_7_QUESTIONS,
   ...CANADA_TC_PPL_AERONAUTICS_7_QUESTIONS,
   ...CANADA_TC_PPL_DIAGRAM_2_QUESTIONS,
+  // Batch 8 (VOR indicator diagrams included)
+  ...CANADA_TC_PPL_AIR_LAW_8_QUESTIONS,
+  ...CANADA_TC_PPL_NAVIGATION_8_QUESTIONS,
+  ...CANADA_TC_PPL_METEOROLOGY_8_QUESTIONS,
+  ...CANADA_TC_PPL_AERONAUTICS_8_QUESTIONS,
+  // Batch 9 (airside sign diagrams included)
+  ...CANADA_TC_PPL_AIR_LAW_9_QUESTIONS,
+  ...CANADA_TC_PPL_NAVIGATION_9_QUESTIONS,
+  ...CANADA_TC_PPL_METEOROLOGY_9_QUESTIONS,
+  ...CANADA_TC_PPL_AERONAUTICS_9_QUESTIONS,
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 
 export default questions;
