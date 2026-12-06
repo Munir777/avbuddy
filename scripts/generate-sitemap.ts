@@ -5,7 +5,7 @@
 // (see the "prebuild" script in package.json).
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { getLibrarySubjects } from "../src/lib/library";
+import { getLibrarySubjects, hasQuestionPages, getCategoryQuestions } from "../src/lib/library";
 import { LICENSING_AUTHORITIES, LICENSE_LEVELS } from "../src/data/licensing";
 import { interviewCategories, airlinesWithMaterial } from "../src/interview/routes";
 
@@ -42,6 +42,15 @@ for (const subject of getLibrarySubjects()) {
       priority: "0.6",
       changefreq: "monthly",
     });
+    if (hasQuestionPages(subject.name)) {
+      for (const item of getCategoryQuestions(subject.name, category.system)) {
+        urls.push({
+          loc: `${BASE}/library/${subject.slug}/${category.slug}/${item.slug}`,
+          priority: "0.5",
+          changefreq: "monthly",
+        });
+      }
+    }
   }
 }
 

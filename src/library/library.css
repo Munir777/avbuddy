@@ -187,3 +187,77 @@
   line-height: 1.65;
   margin: 0 0 12px;
 }
+
+/* Single-question pages (/library/:subject/:system/:question) */
+.lib__title--question {
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.lib__q-diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 16px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lib__q-answer {
+  font-size: 14px;
+  color: var(--accent-text);
+  margin: 0 0 12px;
+}
+
+.lib__pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 24px;
+  font-size: 13px;
+}
+
+.lib__pager-link {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.lib__pager-link:hover {
+  text-decoration: underline;
+}
+
+.lib__all {
+  margin-top: 28px;
+}
+
+.lib__all-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  color: var(--text-bright);
+  margin: 0 0 12px;
+}
+
+.lib__all-list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.lib__all-list--plain {
+  list-style: disc;
+}
+
+.lib__all-list a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+.lib__all-list a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+}

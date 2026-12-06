@@ -80,6 +80,68 @@ export function getSampleQuestions(subjectName: string, system: string, sampleSi
   return sample;
 }
 
+// Subjects whose every question gets its own public, crawlable page at
+// /library/:subjectSlug/:systemSlug/:questionSlug. Question slugs come from
+// the question text (not the numeric id, which shifts whenever a subject
+// earlier in SUBJECT_BANKS grows), so URLs stay stable across releases as
+// long as a question's wording doesn't change.
+export const QUESTION_PAGE_SUBJECTS = new Set<string>(["Canada TC PPL"]);
+
+export function hasQuestionPages(subjectName: string): boolean {
+  return QUESTION_PAGE_SUBJECTS.has(subjectName);
+}
+
+export interface LibraryQuestion {
+  question: Question;
+  slug: string;
+  index: number; // position within its category (0-based)
+}
+
+function stemSlug(text: string): string {
+  const full = slugify(text);
+  if (full.length <= 80) return full;
+  const cut = full.slice(0, 80);
+  return cut.slice(0, cut.lastIndexOf("-") > 40 ? cut.lastIndexOf("-") : 80);
+}
+
+const categoryQuestionCache = new Map<string, LibraryQuestion[]>();
+
+// All questions of a category, in bank order, each with a unique slug.
+// Identical stems (e.g. several "altimeter shown" diagram questions) get
+// -2, -3 ... suffixes in order of appearance.
+export function getCategoryQuestions(subjectName: string, system: string): LibraryQuestion[] {
+  const key = `${subjectName}\u0000${system}`;
+  const cached = categoryQuestionCache.get(key);
+  if (cached) return cached;
+  const seen = new Map<string, number>();
+  const list = questionsForSubject(subjectName)
+    .filter((q) => q.system === system)
+    .map((question, index) => {
+      const base = stemSlug(question.q) || `question-${index + 1}`;
+      const n = (seen.get(base) ?? 0) + 1;
+      seen.set(base, n);
+      return { question, slug: n === 1 ? base : `${base}-${n}`, index };
+    });
+  categoryQuestionCache.set(key, list);
+  return list;
+}
+
+export function findLibraryQuestion(
+  subjectSlug: string,
+  systemSlug: string,
+  questionSlug: string
+): { category: LibraryCategory; item: LibraryQuestion; all: LibraryQuestion[] } | undefined {
+  const category = findLibraryCategory(subjectSlug, systemSlug);
+  if (!category || !hasQuestionPages(category.subjectName)) return undefined;
+  const all = getCategoryQuestions(category.subjectName, category.system);
+  const item = all.find((x) => x.slug === questionSlug);
+  return item ? { category, item, all } : undefined;
+}
+
+export function questionPath(category: LibraryCategory, item: LibraryQuestion): string {
+  return `/library/${category.subjectSlug}/${category.slug}/${item.slug}`;
+}
+
 // How people actually search for each exam (Bing/Google keyword research:
 // the ranking pages all say "Question Bank" / "Type Rating", exam names like
 // SAMRA/SARON, "ATP written") -- used for page titles, descriptions and

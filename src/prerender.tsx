@@ -7,14 +7,21 @@ import LicensingApp from "./licensing/LicensingApp";
 import InterviewApp from "./interview/InterviewApp";
 import { interviewCategories, airlinesWithMaterial } from "./interview/routes";
 import { ssrMeta } from "./lib/docMeta";
-import { getLibrarySubjects } from "./lib/library";
+import { getLibrarySubjects, hasQuestionPages, getCategoryQuestions } from "./lib/library";
 import { LICENSING_AUTHORITIES, LICENSE_LEVELS } from "./data/licensing";
 
 export function prerenderRoutes(): string[] {
   const routes = ["/library", "/licensing"];
   for (const subject of getLibrarySubjects()) {
     routes.push(`/library/${subject.slug}`);
-    for (const category of subject.categories) routes.push(`/library/${subject.slug}/${category.slug}`);
+    for (const category of subject.categories) {
+      routes.push(`/library/${subject.slug}/${category.slug}`);
+      if (hasQuestionPages(subject.name)) {
+        for (const item of getCategoryQuestions(subject.name, category.system)) {
+          routes.push(`/library/${subject.slug}/${category.slug}/${item.slug}`);
+        }
+      }
+    }
   }
   for (const authority of LICENSING_AUTHORITIES) {
     routes.push(`/licensing/${authority.key}`);
