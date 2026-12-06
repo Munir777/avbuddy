@@ -55,6 +55,8 @@ export function ensureSchema() {
       .then(() => sql`ALTER TABLE sessions ADD COLUMN IF NOT EXISTS internal BOOLEAN NOT NULL DEFAULT false`)
       // Exam a first-time visitor picked on the welcome screen.
       .then(() => sql`ALTER TABLE sessions ADD COLUMN IF NOT EXISTS picked_subject TEXT`)
+      // Answered the "try one" question on the welcome screen.
+      .then(() => sql`ALTER TABLE sessions ADD COLUMN IF NOT EXISTS answered_sample BOOLEAN NOT NULL DEFAULT false`)
       .then(() => sql`CREATE INDEX IF NOT EXISTS idx_sessions_visitor ON sessions (visitor_id)`)
       .then(() => sql`CREATE INDEX IF NOT EXISTS idx_sessions_started ON sessions (started_at)`)
       // --- Accounts (magic-link auth) ---

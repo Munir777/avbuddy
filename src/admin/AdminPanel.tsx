@@ -58,6 +58,8 @@ interface Stats {
     answered7d: number;
     daily: { day: string; new_visitors: number; answered: number }[];
     picks: { subject: string; picks: number; answered: number }[];
+    sampleAnswered?: number;
+    sampleThenPicked?: number;
   };
   signin?: {
     linksSent: number;
@@ -328,6 +330,25 @@ export default function AdminPanel() {
                         ))}
                       </tbody>
                     </table>
+
+                    <div className="admin__trend-label">Welcome-screen "try one" question</div>
+                    <div className="admin__grid">
+                      <div className="admin__tile">
+                        <div className="admin__tile-value">{stats.activation.sampleAnswered ?? 0}</div>
+                        <div className="admin__tile-label">Sessions that answered it</div>
+                      </div>
+                      <div className="admin__tile admin__tile--accent">
+                        <div className="admin__tile-value">
+                          {stats.activation.sampleAnswered
+                            ? Math.round(((stats.activation.sampleThenPicked ?? 0) / stats.activation.sampleAnswered) * 100)
+                            : 0}
+                          %
+                        </div>
+                        <div className="admin__tile-label">
+                          …then picked an exam ({stats.activation.sampleThenPicked ?? 0})
+                        </div>
+                      </div>
+                    </div>
 
                     <div className="admin__trend-label">What new visitors are studying for</div>
                     <table className="admin__trend-table">

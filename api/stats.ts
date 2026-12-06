@@ -334,6 +334,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       GROUP BY picked_subject
       ORDER BY picks DESC
     `;
+    // Welcome-screen "try one" question: how many answered it, and how many
+    // of those then picked an exam (i.e. carried on into the real app).
+    const sampleRows = await sql`
+      SELECT
+        COUNT(*) FILTER (WHERE answered_sample)::int AS answered_sample,
+        COUNT(*) FILTER (WHERE answered_sample AND picked_subject IS NOT NULL)::int AS then_picked
+      FROM sessions
+      WHERE NOT internal
+    `;
+    const smp = (sampleRows[0] ?? {}) as Record<string, number>;
     const act0 = (activationRows[0] ?? {}) as Record<string, number>;
     const activation = {
       firstVisits: act0.first_visits ?? 0,
@@ -342,6 +352,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       answered7d: act0.answered_7d ?? 0,
       daily: activationDaily as { day: string; new_visitors: number; answered: number }[],
       picks: pickRows as { subject: string; picks: number; answered: number }[],
+      sampleAnswered: smp.answered_sample ?? 0,
+      sampleThenPicked: smp.then_picked ?? 0,
     };
 
     const pct = (n: number, d: number) => (d > 0 ? Math.round((n / d) * 100) : null);

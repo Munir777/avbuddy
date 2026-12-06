@@ -1950,3 +1950,34 @@ body {
   color: var(--text-dim);
   margin: 4px 0 0;
 }
+
+/* "Try one" question on the first-visit welcome screen -- see
+   TryOneQuestion.tsx. */
+.try-one {
+  margin: 0 0 24px;
+  padding: 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--panel-flat);
+}
+
+.try-one__label {
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.try-one__question {
+  margin-bottom: 12px;
+}
+
+.try-one__explain {
+  margin-top: 12px;
+}
+
+.try-one__actions {
+  margin-top: 12px;
+}

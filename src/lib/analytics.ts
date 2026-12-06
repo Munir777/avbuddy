@@ -26,7 +26,8 @@ type TrackEvent =
   | "quiz_limit_signin_click"
   | "study_limit_hit"
   | "study_limit_signin_click"
-  | "subject_pick";
+  | "subject_pick"
+  | "sample_answered";
 
 function randomId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
@@ -110,6 +111,17 @@ export function initAnalytics(): void {
   window.addEventListener("beforeunload", () => {
     window.clearInterval(timer);
   });
+}
+
+// Answered the "try one" question on the first-visit welcome screen. Also
+// counts as having studied (it's a real answered question).
+let sampleAnsweredSent = false;
+export function trackSampleAnswered(): void {
+  if (!sampleAnsweredSent) {
+    sampleAnsweredSent = true;
+    send("sample_answered");
+  }
+  trackStudied();
 }
 
 export function trackStudied(): void {

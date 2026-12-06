@@ -9,7 +9,8 @@ type TrackEvent =
   | "quiz_limit_signin_click"
   | "study_limit_hit"
   | "study_limit_signin_click"
-  | "subject_pick";
+  | "subject_pick"
+  | "sample_answered";
 
 interface TrackBody {
   visitorId?: unknown;
@@ -29,6 +30,7 @@ const VALID_EVENTS: readonly TrackEvent[] = [
   "study_limit_hit",
   "study_limit_signin_click",
   "subject_pick",
+  "sample_answered",
 ];
 
 function isValidId(value: unknown): value is string {
@@ -119,6 +121,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           UPDATE sessions SET picked_subject = ${subject} WHERE session_id = ${sessionId}
         `;
       }
+    } else if (event === "sample_answered") {
+      await sql`
+        UPDATE sessions SET answered_sample = true, last_ping_at = now() WHERE session_id = ${sessionId}
+      `;
     } else if (event === "study_limit_signin_click") {
       await sql`
         UPDATE sessions SET study_limit_signin_click = true WHERE session_id = ${sessionId}
