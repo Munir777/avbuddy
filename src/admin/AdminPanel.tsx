@@ -66,6 +66,8 @@ interface Stats {
     medianSecondsToClick: number | null;
     usedAfter15Min: number;
     neverSignedIn: number;
+    remindersSent?: number;
+    signedInAfterReminder?: number;
   };
   retention?: Retention;
 }
@@ -487,6 +489,12 @@ export default function AdminPanel() {
                           {stats.signin.neverSignedIn}/{stats.totalUsers}
                         </div>
                         <div className="admin__tile-label">Accounts that never got signed in</div>
+                      </div>
+                      <div className="admin__tile">
+                        <div className="admin__tile-value">
+                          {stats.signin.signedInAfterReminder ?? 0}/{stats.signin.remindersSent ?? 0}
+                        </div>
+                        <div className="admin__tile-label">Signed in after the reminder email</div>
                       </div>
                     </div>
                   </>

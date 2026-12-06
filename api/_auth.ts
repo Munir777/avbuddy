@@ -283,37 +283,46 @@ function parseFrom(from: string): { name?: string; email: string } {
   return { email: from.trim() };
 }
 
+// Transactional sign-in email. The default content is the normal "here's
+// your code" message; sendSignInReminderEmail reuses the same plumbing with
+// different wording for the one-time reminder.
 export async function sendMagicLinkEmail(email: string, link: string, code: string): Promise<void> {
-  const apiKey = process.env.BREVO_API_KEY;
-  const from = process.env.AUTH_EMAIL_FROM ?? "AvBuddy <noreply@avbuddy.app>";
-  if (!apiKey) {
-    // Dev convenience: `vercel dev` sets VERCEL_ENV to "development" -- that
-    // is the ONLY environment this should silently no-op in. Bug fixed
-    // 2026-09-11: this used to check `!== "production"`, which also matched
-    // "preview" -- so a branch's Vercel preview deployment (VERCEL_ENV is
-    // "preview" there, not "production") silently swallowed the email and
-    // told the caller it succeeded, while the real link only ever reached a
-    // server log nobody could see. A preview URL is somewhere a real person
-    // actually tries to sign in, so it needs to fail loudly here too, same
-    // as production, if the key is missing.
-    if (process.env.VERCEL_ENV === "development") {
-      console.log(`[dev] Magic link for ${email}: ${link} (code ${code})`);
-      return;
-    }
-    throw new Error("BREVO_API_KEY is not set");
-  }
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      "api-key": apiKey,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      sender: parseFrom(from),
-      to: [{ email }],
-      subject: `${code} is your AvBuddy sign-in code`,
-      htmlContent: `
+  return sendAuthEmail(email, `${code} is your AvBuddy sign-in code`, signInHtml(link, code));
+}
+
+// One-time nudge for someone who asked for a sign-in link and never used it
+// (see api/auth/_remind.ts). Still a plain sign-in email with a fresh code:
+// no marketing, and it says it won't be repeated.
+export async function sendSignInReminderEmail(email: string, link: string, code: string): Promise<void> {
+  const html = `
+        <div style="font-family: -apple-system, sans-serif; max-width: 480px; margin: 0 auto;">
+          <h2 style="color: #111;">You're one step from AvBuddy</h2>
+          <p style="color: #333; line-height: 1.5;">
+            You asked to sign in to AvBuddy but didn't finish. Here's a fresh code in case the first email
+            got lost or expired:
+          </p>
+          <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; color: #111; margin: 16px 0;">
+            ${code}
+          </p>
+          <p style="margin: 24px 0;">
+            <a href="${link}" style="background: #3fa65a; color: #fff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+              Finish signing in
+            </a>
+          </p>
+          <p style="color: #333; line-height: 1.5;">
+            Signing in saves your study progress and syncs it across your devices. The code and link are valid
+            for 24 hours and work once.
+          </p>
+          <p style="color: #888; font-size: 13px;">
+            This is the only reminder we'll send. If you didn't request this, you can safely ignore it.
+          </p>
+        </div>
+      `;
+  return sendAuthEmail(email, `${code} — finish signing in to AvBuddy`, html);
+}
+
+function signInHtml(link: string, code: string): string {
+  return `
         <div style="font-family: -apple-system, sans-serif; max-width: 480px; margin: 0 auto;">
           <h2 style="color: #111;">Sign in to AvBuddy</h2>
           <p style="color: #333; line-height: 1.5;">
@@ -334,7 +343,40 @@ export async function sendMagicLinkEmail(email: string, link: string, code: stri
             If you didn't request this, you can safely ignore this email.
           </p>
         </div>
-      `,
+      `;
+}
+
+async function sendAuthEmail(email: string, subject: string, htmlContent: string): Promise<void> {
+  const apiKey = process.env.BREVO_API_KEY;
+  const from = process.env.AUTH_EMAIL_FROM ?? "AvBuddy <noreply@avbuddy.app>";
+  if (!apiKey) {
+    // Dev convenience: `vercel dev` sets VERCEL_ENV to "development" -- that
+    // is the ONLY environment this should silently no-op in. Bug fixed
+    // 2026-09-11: this used to check `!== "production"`, which also matched
+    // "preview" -- so a branch's Vercel preview deployment (VERCEL_ENV is
+    // "preview" there, not "production") silently swallowed the email and
+    // told the caller it succeeded, while the real link only ever reached a
+    // server log nobody could see. A preview URL is somewhere a real person
+    // actually tries to sign in, so it needs to fail loudly here too, same
+    // as production, if the key is missing.
+    if (process.env.VERCEL_ENV === "development") {
+      console.log(`[dev] "${subject}" for ${email}: ${htmlContent.match(/href="([^"]+)"/)?.[1] ?? ""}`);
+      return;
+    }
+    throw new Error("BREVO_API_KEY is not set");
+  }
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": apiKey,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      sender: parseFrom(from),
+      to: [{ email }],
+      subject,
+      htmlContent,
     }),
   });
   if (!res.ok) {

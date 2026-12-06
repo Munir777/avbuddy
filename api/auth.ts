@@ -5,6 +5,7 @@ import { handleRequestLink } from "./auth/_requestLink.js";
 import { handleVerify } from "./auth/_verify.js";
 import { handleResendLink } from "./auth/_resendLink.js";
 import { handleVerifyCode } from "./auth/_verifyCode.js";
+import { handleRemind } from "./auth/_remind.js";
 
 // One Vercel Function for the whole auth surface, instead of the four
 // (logout/me/request-link/verify) it used to be. Not a design choice --
@@ -16,7 +17,8 @@ import { handleVerifyCode } from "./auth/_verifyCode.js";
 // routed file (the leading underscore excludes it from becoming a
 // Function -- same convention as api/_auth.ts, api/_db.ts, etc).
 //
-// GET -> "who am I". POST -> body.op picks the operation.
+// GET -> "who am I" (or ?op=remind for the daily reminder cron job).
+// POST -> body.op picks the operation.
 //
 // TO REVERT once this consolidation is no longer needed (Pro plan, or a
 // future Vercel limit change): create api/auth/logout.ts, me.ts,
@@ -26,6 +28,8 @@ import { handleVerifyCode } from "./auth/_verifyCode.js";
 // /api/auth/{logout,me,request-link,verify} (dropping the `op` field).
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === "GET") {
+    // Daily sign-in reminder job, called by Vercel Cron (vercel.json).
+    if (req.query.op === "remind") return handleRemind(req, res);
     return handleMe(req, res);
   }
 

@@ -1,5 +1,14 @@
 {
   "rewrites": [
-    { "source": "/((?!api/|@vite|@react-refresh|.*\\..*).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/|@vite|@react-refresh|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/auth?op=remind",
+      "schedule": "0 15 * * *"
+    }
   ]
 }

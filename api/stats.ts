@@ -267,6 +267,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       FROM users u
       WHERE NOT EXISTS (SELECT 1 FROM auth_tokens t WHERE t.user_id = u.id AND t.used_at IS NOT NULL)
     `;
+    // One-time "finish signing in" reminders (api/auth/_remind.ts) and how
+    // many of those people then actually signed in.
+    const reminderRows = await sql`
+      SELECT
+        COUNT(*) FILTER (WHERE u.reminder_sent_at IS NOT NULL)::int AS reminders_sent,
+        COUNT(*) FILTER (
+          WHERE u.reminder_sent_at IS NOT NULL
+            AND EXISTS (SELECT 1 FROM auth_tokens t WHERE t.user_id = u.id AND t.used_at >= u.reminder_sent_at)
+        )::int AS signed_in_after_reminder
+      FROM users u
+    `;
+    const rem = (reminderRows[0] ?? {}) as Record<string, number>;
     const si = (signinRows[0] ?? {}) as Record<string, number | null>;
     const signin = {
       linksSent: si.links_sent ?? 0,
@@ -275,6 +287,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       medianSecondsToClick: si.median_seconds_to_click ?? null,
       usedAfter15Min: si.used_after_15min ?? 0,
       neverSignedIn: ((neverSignedInRows[0] ?? {}) as Record<string, number>).never_signed_in ?? 0,
+      remindersSent: rem.reminders_sent ?? 0,
+      signedInAfterReminder: rem.signed_in_after_reminder ?? 0,
     };
 
     // First-visit activation: of each visitor's FIRST session, how many

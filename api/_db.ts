@@ -108,6 +108,9 @@ export function ensureSchema() {
       )
       .then(() => sql`CREATE INDEX IF NOT EXISTS idx_auth_code_failures_user ON auth_code_failures (user_id, at)`)
       .then(() => sql`CREATE INDEX IF NOT EXISTS idx_user_sessions_user ON user_sessions (user_id)`)
+      // When the one-time "you never finished signing in" reminder was sent
+      // (api/auth/_remind.ts). NULL = never reminded.
+      .then(() => sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS reminder_sent_at TIMESTAMPTZ`)
       // --- Cross-device progress sync ---
       // question_key mirrors the client's localStorage key (`system::question
       // text`) rather than the numeric id, which isn't stable across data
