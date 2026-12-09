@@ -56,4 +56,4 @@ Conventions are the same as the PPL bank (see `docs/canada-tc-ppl-progress.md`, 
 - Bank guessability after batch 5: the correct answer is strictly longest in 22% of questions and strictly shortest in 8% (target under ~25%).
 
 - Near-duplicate check after batch 5 (difflib > 0.75, ignoring stems that differ only in numbers): no true duplicates. The bank already has about 15 wind-triangle and 4 TAS problems, so later batches shouldn't add more of those templates.
-- Diagram generator: the Python script lives in the cloud session (not in the repo). New diagrams follow the same style: white background, Arial, an illustration disclaimer in the title, `cpl-` prefix.
+- Diagram generator: `scripts/question-tools/cpl_diagrams.py` (run it to regenerate `public/diagrams/cpl-*.svg`). New diagrams follow the same style: white background, Arial, an illustration disclaimer in the title, `cpl-` prefix.
