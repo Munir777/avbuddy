@@ -159,7 +159,7 @@ export const CANADA_TC_CPL_AIR_LAW_3_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "A VFR aircraft departing from outside the ADIZ and planning to enter it must",
     options: [
-      "file a defence plan or itinerary and report after takeoff.",
+      "file a defence plan and report after takeoff.",
       "simply squawk 1200 and monitor 121.5 MHz throughout.",
       "obtain an ATC clearance to enter before reaching it.",
       "fly IFR for the whole time spent within the ADIZ.",
@@ -220,7 +220,7 @@ export const CANADA_TC_CPL_AIR_LAW_3_QUESTIONS: Question[] = [
     q: "Who must report an aviation occurrence to the TSB?",
     options: [
       "Only the air operator's safety officer, after review.",
-      "Owner, operator, PIC, crew and ATS staff with direct knowledge.",
+      "Owner, operator, PIC, crew and ATS staff.",
       "Only the pilot-in-command, and nobody else on board.",
       "Only Transport Canada inspectors who learn of it.",
     ],
@@ -258,7 +258,7 @@ export const CANADA_TC_CPL_AIR_LAW_3_QUESTIONS: Question[] = [
     options: [
       "on every flight in Canada, whatever the route.",
       "only on flights more than 100 NM from shore.",
-      "for water takeoffs/landings, and single-engine beyond gliding range of shore.",
+      "on water operations and single-engine flights beyond gliding range.",
       "only on commercial flights that cross open water.",
     ],
     answer: 2,

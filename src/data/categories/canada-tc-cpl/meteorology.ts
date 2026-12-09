@@ -75,7 +75,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     options: [
       "three clouds and weather charts, valid at 0, 6 and 12 hours.",
       "four charts valid at 0, 6, 12 and 18 hours, plus a 24-hour IFR outlook.",
-      "six charts: two (clouds/weather and icing/turbulence) at each of 0, 6 and 12 h.",
+      "six charts, two for each of 0, 6 and 12 h.",
       "two charts valid at 0 and 12 hours, plus a 24-hour outlook.",
     ],
     answer: 2,

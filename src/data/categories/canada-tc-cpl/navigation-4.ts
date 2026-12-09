@@ -125,8 +125,8 @@ export const CANADA_TC_CPL_NAVIGATION_4_QUESTIONS: Question[] = [
     options: [
       "start a series of turns to look for landmarks.",
       "descend low enough to read road signs.",
-      "turn back immediately, without planning.",
-      "hold the heading, note the time, and work out a DR position.",
+      "turn back immediately, without any planning.",
+      "hold heading, note time, work out a DR.",
     ],
     answer: 3,
     explain: "Don't wander. Hold the heading, note the time, estimate a DR position and a circle of uncertainty, then look for a large unmistakable feature. Use radio aids, GNSS or ATC/FIC (DF steer, radar) if available. Consider fuel, daylight and weather early.",
@@ -140,7 +140,7 @@ export const CANADA_TC_CPL_NAVIGATION_4_QUESTIONS: Question[] = [
       "magnetic compass errors largely disappear.",
       "fuel burn is lower than at cruise height.",
       "radio aids work better close to the ground.",
-      "features appear late, so map reading must be anticipated.",
+      "features appear late and close together.",
     ],
     answer: 3,
     explain: "Low down, features appear late and close together, and VOR/NDB reception shrinks. Prepare the map, use timing, pick bold features and watch for obstacles and rising terrain.",
@@ -167,8 +167,8 @@ export const CANADA_TC_CPL_NAVIGATION_4_QUESTIONS: Question[] = [
     options: [
       "replace the weather forecast for the route.",
       "show permanent chart information only.",
-      "report temporary changes, e.g. closures and outages.",
-      "are needed only for IFR flights.",
+      "report temporary changes and outages.",
+      "are needed only by pilots flying IFR.",
     ],
     answer: 2,
     explain: "NOTAMs announce temporary or newly established hazards and facility status (runway closures, NAVAID outages, airspace activations, forest fire restrictions). CAR 602.71 requires familiarity with all available information.",
@@ -211,7 +211,7 @@ export const CANADA_TC_CPL_NAVIGATION_4_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Departing a pinpoint with drift expected, you set heading using the visual angle of departure. This means",
     options: [
-      "setting course over a known point, then checking track soon after.",
+      "setting course over a known point, then checking.",
       "climbing to cruise altitude before turning on course.",
       "turning toward the destination using the compass alone.",
       "following a road for the first 10 NM before setting course.",
@@ -268,7 +268,7 @@ export const CANADA_TC_CPL_NAVIGATION_4_QUESTIONS: Question[] = [
     q: "Before departure, a VOR's Morse identifier should be checked because",
     options: [
       "it improves the reception of the signal.",
-      "it confirms the right station is tuned and working.",
+      "it confirms the right station is working.",
       "it is needed to switch on the DME channel.",
       "it tests the ELT on the same frequency.",
     ],
@@ -281,7 +281,7 @@ export const CANADA_TC_CPL_NAVIGATION_4_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Under CAR 602.71, before a flight the PIC must",
     options: [
-      "be familiar with all available information for the flight.",
+      "be familiar with all available information.",
       "file an IFR flight plan, whatever the weather.",
       "obtain a TAF for every aerodrome along the route.",
       "telephone the destination to confirm it is open.",

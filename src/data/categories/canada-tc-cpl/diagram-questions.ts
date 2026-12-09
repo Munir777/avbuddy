@@ -241,10 +241,10 @@ export const CANADA_TC_CPL_DIAGRAM_QUESTIONS: Question[] = [
     diagram: "/diagrams/cpl-gfa-panel.svg",
     q: "In the same panel, \"PTCHY CIG 8-12 AGL\" warns of",
     options: [
-      "patchy ceilings of 800 to 1 200 ft above ground.",
+      "patchy ceilings 800–1 200 ft AGL.",
       "patchy ceilings at 8 000 to 12 000 ft ASL.",
-      "visibility of 8 to 12 SM.",
-      "cloud tops of 800 to 1 200 ft.",
+      "visibility of 8 to 12 SM in showers.",
+      "cloud tops of 800 to 1 200 ft ASL.",
     ],
     answer: 0,
     explain: "Heights marked AGL are above ground, here 800 to 1 200 ft. Low patches like these, in showers and mist, are where VFR flights get trapped.",

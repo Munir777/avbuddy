@@ -215,7 +215,7 @@ export const CANADA_TC_CPL_DIAGRAM_2_QUESTIONS: Question[] = [
       "240° at 12 kt.",
       "320° at 10 kt.",
       "variable at 3 kt.",
-      "300° at 20 kt, gust 30.",
+      "300° at 20 G30 kt.",
     ],
     answer: 3,
     explain: "FM091900 sets a new forecast from 1900Z: 30020G30KT. The BECMG to 320° at 10 kt doesn't start until 2200Z.",
@@ -305,7 +305,7 @@ export const CANADA_TC_CPL_DIAGRAM_2_QUESTIONS: Question[] = [
     options: [
       "it is a routine hourly report.",
       "the fog is warm and harmless to aircraft.",
-      "there was a big change; the fog can ice aircraft.",
+      "a big change; the fog can ice aircraft.",
       "the airport is closed until further notice.",
     ],
     answer: 2,

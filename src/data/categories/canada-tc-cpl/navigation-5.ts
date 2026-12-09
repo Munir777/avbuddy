@@ -131,7 +131,7 @@ export const CANADA_TC_CPL_NAVIGATION_5_QUESTIONS: Question[] = [
     q: "A compass swing (re-calibration and new deviation card) should be done",
     options: [
       "only when the aircraft is new from the factory.",
-      "after equipment changes that could affect it, and periodically.",
+      "after modifications, and periodically.",
       "only after an engine change on a twin.",
       "never, since the compass corrects itself.",
     ],

@@ -130,7 +130,7 @@ export const CANADA_TC_CPL_NAVIGATION_3_QUESTIONS: Question[] = [
     q: "Canadian NDBs operate in which frequency bands?",
     options: [
       "108–117.95 MHz (VHF).",
-      "190–415 kHz and 510–535 kHz.",
+      "190–415 and 510–535 kHz.",
       "962–1213 MHz (UHF).",
       "2–30 MHz (HF).",
     ],
@@ -258,7 +258,7 @@ export const CANADA_TC_CPL_NAVIGATION_3_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "A great circle route between two points",
     options: [
-      "is the shortest distance over the earth's surface.",
+      "is the shortest surface distance.",
       "crosses every meridian at the same angle.",
       "always follows a line of latitude.",
       "is a straight line on a Mercator chart.",

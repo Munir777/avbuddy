@@ -309,7 +309,7 @@ export const CANADA_TC_CPL_AIR_LAW_4_QUESTIONS: Question[] = [
       "is optional advice the pilot may ignore.",
       "is issued only to IFR aircraft, never VFR.",
       "requires no readback from the pilot.",
-      "authorizes the pilot to proceed under set conditions.",
+      "authorizes flight under set conditions.",
     ],
     answer: 3,
     explain: "A clearance is an authorization to proceed under specified conditions; once accepted, it must be complied with. An instruction is a directive that must be followed. Neither relieves the PIC of responsibility for safety.",

@@ -25,6 +25,11 @@ import { CANADA_TC_CPL_NAVIGATION_6_QUESTIONS } from "../categories/canada-tc-cp
 import { CANADA_TC_CPL_METEOROLOGY_6_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-6";
 import { CANADA_TC_CPL_AERONAUTICS_6_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-6";
 import { CANADA_TC_CPL_DIAGRAM_2_QUESTIONS } from "../categories/canada-tc-cpl/diagram-questions-2";
+import { CANADA_TC_CPL_AIR_LAW_7_QUESTIONS } from "../categories/canada-tc-cpl/air-law-7";
+import { CANADA_TC_CPL_NAVIGATION_7_QUESTIONS } from "../categories/canada-tc-cpl/navigation-7";
+import { CANADA_TC_CPL_METEOROLOGY_7_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-7";
+import { CANADA_TC_CPL_AERONAUTICS_7_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-7";
+import { CANADA_TC_CPL_DIAGRAM_3_QUESTIONS } from "../categories/canada-tc-cpl/diagram-questions-3";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -72,6 +77,13 @@ const questions: Question[] = [
   ...CANADA_TC_CPL_AERONAUTICS_6_QUESTIONS,
   // Batch 6 diagram set (wind components, density altitude, landing table, nav log, TAF, METARs)
   ...CANADA_TC_CPL_DIAGRAM_2_QUESTIONS,
+  // Batch 7 (TC-style re-angled questions, aerodynamics terms, fog types, radio aid limits)
+  ...CANADA_TC_CPL_AIR_LAW_7_QUESTIONS,
+  ...CANADA_TC_CPL_NAVIGATION_7_QUESTIONS,
+  ...CANADA_TC_CPL_METEOROLOGY_7_QUESTIONS,
+  ...CANADA_TC_CPL_AERONAUTICS_7_QUESTIONS,
+  // Batch 7 diagram set (airspace cross-section, cruise table, temperature sounding)
+  ...CANADA_TC_CPL_DIAGRAM_3_QUESTIONS,
   // New batches: APPEND below so existing question IDs never shift.
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 

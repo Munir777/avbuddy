@@ -97,10 +97,10 @@ export const CANADA_TC_CPL_NAVIGATION_6_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "When passing over a VOR station, the receiver shows",
     options: [
-      "a steady TO flag throughout.",
-      "the needle fixed at centre.",
-      "TO changing to FROM after brief fluctuation.",
-      "the DME reading exactly zero.",
+      "a steady TO flag throughout the passage.",
+      "the needle locked at the centre position.",
+      "TO changing to FROM.",
+      "the DME reading exactly zero overhead.",
     ],
     answer: 2,
     explain: "Over the station you cross the cone of confusion (flags and needle fluctuate), then TO changes to FROM. The DME shows your height in NM, not zero.",
@@ -111,7 +111,7 @@ export const CANADA_TC_CPL_NAVIGATION_6_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "WAAS (SBAS) improves GNSS by",
     options: [
-      "broadcasting corrections from geostationary satellites.",
+      "sending corrections via geostationary satellites.",
       "adding more GPS satellites to the constellation.",
       "replacing VOR stations along the airways.",
       "removing the need for a current database.",
@@ -223,7 +223,7 @@ export const CANADA_TC_CPL_NAVIGATION_6_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "A heading indicator should be set against the magnetic compass",
     options: [
-      "in steady, unaccelerated flight, every ~15 min.",
+      "in steady, level flight.",
       "during turns, when it changes fastest.",
       "only on the ground before departure.",
       "never, since it corrects itself.",

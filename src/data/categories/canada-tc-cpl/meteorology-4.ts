@@ -150,7 +150,7 @@ export const CANADA_TC_CPL_METEOROLOGY_4_QUESTIONS: Question[] = [
     q: "Station pressure differs from sea-level pressure in that station pressure is",
     options: [
       "always higher than sea-level pressure.",
-      "the pressure actually measured at the station.",
+      "the pressure measured at the station.",
       "the pressure reduced to sea level.",
       "the altimeter setting converted to hPa.",
     ],
@@ -317,7 +317,7 @@ export const CANADA_TC_CPL_METEOROLOGY_4_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Wind shear in a low-level nocturnal inversion is most likely",
     options: [
-      "near the inversion top, where calm air meets wind aloft.",
+      "near the top of the inversion.",
       "at the surface only, under the inversion layer.",
       "above FL 300, near the tropopause.",
       "only in thunderstorms, never in clear air.",

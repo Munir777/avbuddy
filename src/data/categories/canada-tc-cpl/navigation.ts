@@ -31,8 +31,8 @@ export const CANADA_TC_CPL_NAVIGATION_QUESTIONS: Question[] = [
     options: [
       "5° toward track, and regain it after 20 minutes.",
       "10° toward track, and after 10 more minutes resume the original heading.",
-      "15° toward track for 20 minutes.",
-      "10° toward track, and after 20 more minutes turn 5° back toward the original heading.",
+      "15° toward track for 20 minutes, then resume the original heading.",
+      "10° toward track; after 20 min, turn back 5°.",
     ],
     answer: 3,
     explain:

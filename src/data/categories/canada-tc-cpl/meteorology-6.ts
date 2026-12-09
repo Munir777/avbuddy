@@ -116,7 +116,7 @@ export const CANADA_TC_CPL_METEOROLOGY_6_QUESTIONS: Question[] = [
     q: "Weather radar (on the ground or in the aircraft) detects",
     options: [
       "all clouds, whatever their type.",
-      "precipitation, not clear-air turbulence.",
+      "precipitation, but not CAT.",
       "clear-air turbulence directly.",
       "fog, haze and smoke layers.",
     ],
@@ -129,7 +129,7 @@ export const CANADA_TC_CPL_METEOROLOGY_6_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "A lightning strike on an aircraft is most likely to cause",
     options: [
-      "temporary blindness and compass or avionics damage.",
+      "blindness and compass or avionics damage.",
       "structural failure in almost all cases.",
       "carburettor icing in the induction system.",
       "a loss of fuel through the tank vents.",

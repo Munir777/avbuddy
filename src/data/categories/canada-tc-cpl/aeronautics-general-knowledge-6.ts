@@ -52,7 +52,7 @@ export const CANADA_TC_CPL_AERONAUTICS_6_QUESTIONS: Question[] = [
     q: "Using a small flap setting for takeoff typically",
     options: [
       "lengthens the ground roll considerably.",
-      "shortens the roll, but may cut climb gradient.",
+      "shortens the roll; may cut climb gradient.",
       "increases the stall speed at liftoff.",
       "has no measurable effect on performance.",
     ],
@@ -250,7 +250,7 @@ export const CANADA_TC_CPL_AERONAUTICS_6_QUESTIONS: Question[] = [
       "battery charge and discharge either way.",
       "the voltage of the main electrical bus.",
       "fuel flow to the engine in USG/h.",
-      "the alternator's load only, with no discharge.",
+      "the alternator's output only.",
     ],
     answer: 3,
     explain: "A loadmeter reads from zero upward: current supplied by the alternator. A zero reading in flight suggests alternator failure. A centre-zero ammeter shows charge or discharge.",

@@ -229,7 +229,7 @@ export const CANADA_TC_CPL_METEOROLOGY_3_QUESTIONS: Question[] = [
     options: [
       "fog forming over a cold body of water.",
       "a soft form of hail found in summer storms.",
-      "precipitation that evaporates before reaching the ground.",
+      "precipitation evaporating before landing.",
       "a cloud forming over a mountain crest.",
     ],
     answer: 2,
@@ -306,10 +306,10 @@ export const CANADA_TC_CPL_METEOROLOGY_3_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "The most dangerous thunderstorm hazard for an aircraft on approach is usually",
     options: [
-      "lightning strikes.",
+      "lightning strikes on the airframe.",
       "a downburst and wind shear.",
-      "static on the radio.",
-      "St. Elmo's fire.",
+      "static on the communication radios.",
+      "St. Elmo's fire on the windshield.",
     ],
     answer: 1,
     explain: "Low and slow on approach, an aircraft has little energy margin. Downbursts and wind shear from storms can exceed its climb capability. Delay the approach or divert.",
@@ -334,7 +334,7 @@ export const CANADA_TC_CPL_METEOROLOGY_3_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Sublimation in meteorology refers to",
     options: [
-      "vapour changing directly to ice, or ice to vapour.",
+      "vapour turning directly to ice, or back.",
       "liquid water freezing into ice crystals.",
       "ice melting back into liquid water.",
       "vapour condensing into liquid droplets.",

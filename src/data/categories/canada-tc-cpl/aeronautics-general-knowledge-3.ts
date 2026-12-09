@@ -57,7 +57,7 @@ export const CANADA_TC_CPL_AERONAUTICS_3_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Leading-edge slots work by",
     options: [
-      "re-energizing airflow so separation occurs at a higher angle of attack.",
+      "re-energizing the airflow over the wing.",
       "increasing the wing area, with no effect on the stall angle.",
       "reducing lift so the aircraft can slow down for landing.",
       "increasing camber at the trailing edge of the wing.",
@@ -71,7 +71,7 @@ export const CANADA_TC_CPL_AERONAUTICS_3_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Spoilers on the upper wing surface are used to",
     options: [
-      "reduce lift and add drag, e.g. for descent or after landing.",
+      "reduce lift and add drag.",
       "increase lift during the takeoff and initial climb.",
       "delay the stall by energizing the boundary layer.",
       "increase directional stability at high speed.",
@@ -85,10 +85,10 @@ export const CANADA_TC_CPL_AERONAUTICS_3_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Winglets primarily",
     options: [
-      "reduce induced drag by weakening wingtip vortices.",
+      "weaken tip vortices, cutting induced drag.",
       "increase parasite drag to slow the aircraft.",
-      "add longitudinal stability.",
-      "improve control at high speed only.",
+      "add longitudinal stability in the cruise.",
+      "improve control at high speed and nothing else.",
     ],
     answer: 0,
     explain: "Winglets reduce spanwise flow at the tip, weakening the vortex and induced drag. This improves climb and cruise efficiency.",
@@ -114,8 +114,8 @@ export const CANADA_TC_CPL_AERONAUTICS_3_QUESTIONS: Question[] = [
     q: "In a level coordinated turn at constant airspeed, increasing the bank angle",
     options: [
       "increases the radius of the turn.",
-      "reduces the radius and increases the rate.",
-      "decreases the rate of turn.",
+      "reduces the radius, increases the rate.",
+      "decreases the rate of turn at all speeds.",
       "has no effect on the load factor.",
     ],
     answer: 1,

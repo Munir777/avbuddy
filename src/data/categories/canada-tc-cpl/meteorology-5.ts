@@ -27,10 +27,10 @@ export const CANADA_TC_CPL_METEOROLOGY_5_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Which condition is NOT needed for a thunderstorm to form?",
     options: [
-      "A surface temperature inversion.",
-      "Sufficient moisture.",
-      "An unstable lapse rate.",
-      "A lifting action.",
+      "A surface inversion.",
+      "Sufficient moisture in the air.",
+      "An unstable lapse rate aloft.",
+      "A lifting action such as a front.",
     ],
     answer: 0,
     explain: "The three ingredients are moisture, instability and a lifting force (heating, fronts, terrain, convergence). A surface inversion suppresses convection.",
@@ -168,7 +168,7 @@ export const CANADA_TC_CPL_METEOROLOGY_5_QUESTIONS: Question[] = [
     q: "A SPECI report is issued when",
     options: [
       "a pilot requests a new observation.",
-      "conditions change significantly between METARs.",
+      "conditions change significantly.",
       "the TAF for the aerodrome is amended.",
       "a SIGMET for the area is cancelled.",
     ],
@@ -224,7 +224,7 @@ export const CANADA_TC_CPL_METEOROLOGY_5_QUESTIONS: Question[] = [
     q: "The term \"ceiling\" in Canadian reports means",
     options: [
       "the height of the lowest cloud of any amount.",
-      "the lowest BKN or OVC layer, or the vertical visibility.",
+      "the lowest BKN or OVC layer (or VV).",
       "the tops of the highest cloud layer reported.",
       "the height of the lowest scattered layer.",
     ],

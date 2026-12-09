@@ -403,3 +403,92 @@ text_panel("cpl-metars.svg", "METARs to compare (illustrative — not real data)
     "SPECI CYDD 091612Z 00000KT 1/4SM FZFG VV001 M04/M04 A3012",
 ], W=720, size=13)
 print("ok")
+
+
+# ================================================================ batch 7
+def airspace_section():
+    W, H = 760, 470
+    x0 = 40
+    nm = lambda d: x0 + d * 19  # 35 NM -> 705
+    ft = lambda a: 430 - a / 20000 * 380  # 0..20000 ft
+    b = t(W / 2, 22, "Airspace cross-section east of a major airport (illustration). Aerodrome elevation 800 ft ASL.", 12, "middle", weight="bold")
+    def box(d1, d2, a1, a2, fill, stroke):
+        return f'<rect x="{nm(d1):.1f}" y="{ft(a2):.1f}" width="{nm(d2)-nm(d1):.1f}" height="{ft(a1)-ft(a2):.1f}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+    b += box(0, 35, 18000, 20000, "#f2e6f7", "#8a4fb0")
+    b += box(0, 35, 12500, 18000, "#e6f2e6", "#3a8a3a")
+    b += box(0, 7, 0, 12500, "#cfe0f7", "#1f4fd1")
+    b += box(7, 15, 2300, 12500, "#cfe0f7", "#1f4fd1")
+    b += box(15, 35, 4500, 12500, "#fdf0cf", "#b07a00")
+    b += box(7, 35, 1500, 2300, "#eeeeee", "#888")
+    b += box(15, 35, 2300, 4500, "#eeeeee", "#888")
+    b += t(nm(17.5), ft(19000) + 4, "CLASS A (18 000 ft and above)", 12, "middle", "#8a4fb0", "bold")
+    b += t(nm(17.5), ft(15250) + 4, "CLASS B  12 500 – 18 000 ASL", 12, "middle", "#3a8a3a", "bold")
+    b += t(nm(3.5), ft(6500), "CLASS C", 12, "middle", "#1f4fd1", "bold")
+    b += t(nm(3.5), ft(6500) + 15, "SFC–12 500", 10, "middle", "#1f4fd1")
+    b += t(nm(11), ft(7500), "CLASS C", 12, "middle", "#1f4fd1", "bold")
+    b += t(nm(11), ft(7500) + 15, "2 300–12 500", 10, "middle", "#1f4fd1")
+    b += t(nm(25), ft(8500), "CLASS D", 12, "middle", "#b07a00", "bold")
+    b += t(nm(25), ft(8500) + 15, "4 500–12 500", 10, "middle", "#b07a00")
+    b += t(nm(25), ft(3400) + 4, "CLASS E", 11, "middle", "#555", "bold")
+    b += t(nm(11), ft(1900) + 4, "CLASS E", 10, "middle", "#555", "bold")
+    b += t(nm(21), ft(700) + 4, "CLASS G (below 1 500 ASL)", 10, "middle", "#555")
+    b += line(x0, ft(0), nm(35), ft(0), "#111", 2)
+    for d in [0, 7, 15, 35]:
+        b += line(nm(d), ft(0), nm(d), ft(0) + 6, "#111")
+        b += t(nm(d), ft(0) + 20, f"{d} NM", 10, "middle")
+    for a in [1500, 2300, 4500, 12500, 18000]:
+        b += t(nm(35) + 6, ft(a) + 4, f"{a:,}".replace(",", " "), 10, "start", "#444")
+    b += t(W - 12, ft(0) + 20, "ft ASL", 10, "end", "#444")
+    svg("cpl-airspace-section.svg", W, H, b)
+
+
+def cruise_table():
+    W, H = 680, 300
+    b = t(W / 2, 26, "Cruise performance (standard temperature, max weight, mixture leaned per POH)", 12, "middle", weight="bold")
+    hdr = ["Pressure altitude", "% power", "TAS (kt)", "Fuel flow (USG/h)"]
+    rows = [("4 000 ft", "65%", "128", "9.6"), ("4 000 ft", "55%", "117", "8.3"),
+            ("8 000 ft", "65%", "134", "9.6"), ("8 000 ft", "55%", "121", "8.3"),
+            ("12 000 ft", "65%", "139", "9.6"), ("12 000 ft", "55%", "125", "8.3")]
+    xs = [140, 290, 420, 560]
+    b += f'<rect x="40" y="40" width="600" height="{28*(len(rows)+1)+8}" fill="none" stroke="#111"/>'
+    for i, h in enumerate(hdr):
+        b += t(xs[i], 62, h, 12, "middle", weight="bold")
+    for r, row in enumerate(rows):
+        yy = 92 + 28 * r
+        b += line(40, yy - 20, 640, yy - 20, "#bbb")
+        for i, v in enumerate(row):
+            b += t(xs[i], yy, v, 12, "middle")
+    b += t(44, 290 - 12, "Usable fuel 48 USG. Fuel flows include no allowance for climb, taxi or reserve.", 11, fill="#444")
+    svg("cpl-cruise-table.svg", W, H, b)
+
+
+def lapse_diagram():
+    W, H = 600, 460
+    x0, y0, x1, y1 = 70, 410, 570, 50
+    tmin, tmax, hmin, hmax = -5, 30, 0, 12000
+    X = lambda tc: x0 + (tc - tmin) / (tmax - tmin) * (x1 - x0)
+    Y = lambda h: y0 - (h - hmin) / (hmax - hmin) * (y0 - y1)
+    b = t(W / 2, 24, "Temperature sounding (illustration) — environmental lapse rate", 13, "middle", weight="bold")
+    for tc in range(-5, 31, 5):
+        b += line(X(tc), y0, X(tc), y1, "#e6e6e6") + t(X(tc), y0 + 16, str(tc), 10, "middle")
+    for h in range(0, 12001, 1000):
+        b += line(x0, Y(h), x1, Y(h), "#e6e6e6")
+        if h % 2000 == 0:
+            b += t(x0 - 6, Y(h) + 4, f"{h:,}".replace(",", " "), 10, "end")
+    env = [(24, 0), (13.5, 3000), (15.5, 5000), (1.5, 12000)]
+    pts = " ".join(f"{X(a):.1f},{Y(h):.1f}" for a, h in env)
+    b += f'<polyline points="{pts}" fill="none" stroke="#c4231f" stroke-width="3"/>'
+    for a, h in env:
+        b += f'<circle cx="{X(a):.1f}" cy="{Y(h):.1f}" r="3.5" fill="#c4231f"/>'
+        b += t(X(a) + 6, Y(h) - 4, f"{a:g} °C at {h:,} ft".replace(",", " "), 10, "start", "#c4231f")
+    # DALR reference from 24C at SFC
+    b += line(X(24), Y(0), X(24 - 3 * 9), Y(9000), "#1f4fd1", 1.5, "6 4")
+    b += t(X(24 - 3 * 9) + 4, Y(9000) - 4, "Dry adiabatic (3 °C/1 000 ft)", 10, "start", "#1f4fd1")
+    b += line(x0, y0, x1, y0, "#111", 1.5) + line(x0, y0, x0, y1, "#111", 1.5)
+    b += t((x0 + x1) / 2, y0 + 36, "Temperature (°C)", 12, "middle")
+    b += f'<text x="20" y="{(y0+y1)/2}" font-size="12" text-anchor="middle" transform="rotate(-90 20 {(y0+y1)/2})">Height (ft AGL)</text>'
+    b += t(x1, y1 + 14, "Surface dew point: +16 °C", 11, "end", "#111", "bold")
+    svg("cpl-lapse-diagram.svg", W, H, b)
+
+
+airspace_section(); cruise_table(); lapse_diagram()
