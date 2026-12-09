@@ -78,6 +78,7 @@ export const LICENSING_QUESTION_SUBJECTS: Record<string, string> = {
   "us/atpl": "FAA ATP",
   "canada/atpl": "Canada TC ATPL",
   "canada/ppl": "Canada TC PPL",
+  "canada/cpl": "Canada TC CPL",
 };
 
 export function findLicensingQuestionSubject(authorityKey: string, levelKey: string): string | undefined {

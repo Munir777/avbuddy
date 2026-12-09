@@ -5,6 +5,7 @@ import B737_MAX_8_QUESTIONS from "./subjects/b737-max-8";
 import FAA_ATP_QUESTIONS from "./subjects/faa-atp";
 import CANADA_TC_ATPL_QUESTIONS from "./subjects/canada-tc-atpl";
 import CANADA_TC_PPL_QUESTIONS from "./subjects/canada-tc-ppl";
+import CANADA_TC_CPL_QUESTIONS from "./subjects/canada-tc-cpl";
 
 export { SUBJECTS, SUBJECT_META, SYSTEM_COLORS, DEFAULT_SYSTEM_COLOR } from "./meta";
 
@@ -36,6 +37,7 @@ export const SUBJECT_BANKS: Question[][] = [
   FAA_ATP_QUESTIONS,
   CANADA_TC_ATPL_QUESTIONS,
   CANADA_TC_PPL_QUESTIONS,
+  CANADA_TC_CPL_QUESTIONS,
 ];
 
 // Each category file numbers its own questions from 1, so IDs are
@@ -71,6 +73,10 @@ export const SYSTEMS_BY_SUBJECT: Record<string, string[]> = {
   "Canada TC PPL": [
     "All",
     ...Array.from(new Set(CANADA_TC_PPL_QUESTIONS.map((q) => q.system))),
+  ],
+  "Canada TC CPL": [
+    "All",
+    ...Array.from(new Set(CANADA_TC_CPL_QUESTIONS.map((q) => q.system))),
   ],
 };
 

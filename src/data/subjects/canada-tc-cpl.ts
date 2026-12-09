@@ -1,0 +1,27 @@
+import type { Question } from "../../types";
+import { CANADA_TC_CPL_AIR_LAW_QUESTIONS } from "../categories/canada-tc-cpl/air-law";
+import { CANADA_TC_CPL_NAVIGATION_QUESTIONS } from "../categories/canada-tc-cpl/navigation";
+import { CANADA_TC_CPL_METEOROLOGY_QUESTIONS } from "../categories/canada-tc-cpl/meteorology";
+import { CANADA_TC_CPL_AERONAUTICS_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge";
+
+// One subject's questions, in display order. Kept in its own module so the
+// main app can load each subject as a separate chunk on demand (see
+// src/data/bank.ts) instead of shipping the whole bank on first paint.
+// IDs are NOT assigned here -- see src/data/index.ts / bank.ts.
+//
+// Sections follow the four mandatory subject areas of Transport Canada's
+// CPL written-exam guide (TP 12881, CPAER). Content targets the
+// commercial-level material; the PPL bank covers the basics.
+// Progress log and conventions: docs/canada-tc-cpl-progress.md
+export const SUBJECT = "Canada TC CPL";
+
+const questions: Question[] = [
+  // Batch 1
+  ...CANADA_TC_CPL_AIR_LAW_QUESTIONS,
+  ...CANADA_TC_CPL_NAVIGATION_QUESTIONS,
+  ...CANADA_TC_CPL_METEOROLOGY_QUESTIONS,
+  ...CANADA_TC_CPL_AERONAUTICS_QUESTIONS,
+  // New batches: APPEND below so existing question IDs never shift.
+].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
+
+export default questions;

@@ -64,6 +64,27 @@ export const OFFICIAL_EXAM_FORMATS: Record<string, OfficialExamFormat> = {
     splitNote:
       "Transport Canada doesn't publish the per-section split; this uses the supplementary exam sizes (20/20/30/30), which total 100.",
   },
+  // TP 12881 (6th ed., rev. 02/2018): CPAER is 100 questions, 3.5 hours, 60%
+  // overall plus 60% in each of the four mandatory subject areas. The
+  // supplementary exams are 20/25/25/35 questions (105 total, not 100), so
+  // the split below is those sizes scaled to 100: 19/24/24/33.
+  "Canada TC CPL": {
+    title: "TC CPL written exam (CPAER) format",
+    code: "CPAER",
+    timeLimitSeconds: 3.5 * 60 * 60,
+    passPct: 60,
+    sectionPassPct: 60,
+    sections: [
+      { system: "Air Law and Procedures", label: "Air Law", count: 19 },
+      { system: "Navigation and Radio Aids", label: "Navigation", count: 24 },
+      { system: "Meteorology", label: "Meteorology", count: 24 },
+      { system: "Aeronautics - General Knowledge", label: "Aeronautics - General Knowledge", count: 33 },
+    ],
+    description:
+      "100 questions, 3.5 hours. To pass you need 60% overall and 60% in each of the four sections, the same rules Transport Canada applies.",
+    splitNote:
+      "Transport Canada doesn't publish the per-section split; this scales the supplementary exam sizes (20/25/25/35) to 100.",
+  },
 };
 
 export function officialFormatAvailable(format: OfficialExamFormat, countBySystem: Record<string, number>): boolean {

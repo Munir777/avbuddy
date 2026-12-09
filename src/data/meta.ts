@@ -3,7 +3,7 @@ import type { SystemColor, SubjectMeta } from "../types";
 // Lightweight subject/colour metadata -- no question data, so it can be
 // imported anywhere without pulling the question bank into that chunk.
 
-export const SUBJECTS: string[] = ["A320 Systems", "ATPL General Knowledge", "737 MAX 8", "FAA ATP", "Canada TC ATPL", "Canada TC PPL"];
+export const SUBJECTS: string[] = ["A320 Systems", "ATPL General Knowledge", "737 MAX 8", "FAA ATP", "Canada TC ATPL", "Canada TC PPL", "Canada TC CPL"];
 
 export const SUBJECT_META: Record<string, SubjectMeta> = {
   "A320 Systems": {
@@ -35,6 +35,11 @@ export const SUBJECT_META: Record<string, SubjectMeta> = {
     label: "Canada TC PPL",
     blurb: "Transport Canada Private Pilot Licence written-exam questions: air law, navigation and radio aids, meteorology, and aeronautics general knowledge, with CARs / TC AIM references.",
     accent: "#d9785f",
+  },
+  "Canada TC CPL": {
+    label: "Canada TC CPL",
+    blurb: "Transport Canada Commercial Pilot Licence written-exam (CPAER) questions: commercial air law and air taxi rules, navigation computer work, Canadian weather products, and aeronautics general knowledge, with CARs / TC AIM references.",
+    accent: "#b8574a",
   },
 };
 
