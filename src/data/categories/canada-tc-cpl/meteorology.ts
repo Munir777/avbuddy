@@ -30,7 +30,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     q: "An FB group reads 9900+00. This means",
     options: [
       "light and variable (under 5 kt), temperature 0 °C.",
-      "990° at 0 kt, meaning the forecast is missing.",
+      "990° at 0 kt, meaning that the forecast for the level is missing.",
       "calm wind, with the temperature missing.",
       "360° at 99 kt, temperature 0 °C.",
     ],
@@ -43,7 +43,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "FB forecasts for a station at 2 100 ft elevation show no 3 000-ft group. The reason is that",
     options: [
-      "winds at 3 000 ft are always light and variable.",
+      "winds at 3 000 ft are always forecast to be light and variable.",
       "the 3 000-ft level is issued only twice a day.",
       "3 000-ft winds appear only on the GFA charts.",
       "the level is omitted where terrain exceeds 1 500 ft.",
@@ -58,7 +58,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Compared with the older FD forecasts, FB upper wind forecasts are",
     options: [
-      "issued only for levels above 18 000 ft.",
+      "issued only for flight levels above 18 000 ft ASL.",
       "issued four times a day instead of twice.",
       "each valid for a full 24 hours.",
       "the same product under a new name.",
@@ -74,7 +74,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     q: "Each issue of the GFA consists of",
     options: [
       "three clouds and weather charts, valid at 0, 6 and 12 hours.",
-      "four charts valid at 0, 6, 12 and 18 hours, plus an outlook.",
+      "four charts valid at 0, 6, 12 and 18 hours, plus a 24-hour IFR outlook.",
       "six charts: two (clouds/weather and icing/turbulence) at each of 0, 6 and 12 h.",
       "two charts valid at 0 and 12 hours, plus a 24-hour outlook.",
     ],
@@ -117,7 +117,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "An AIRMET would be issued for an unforecast area of",
     options: [
-      "severe icing in widespread layer cloud.",
+      "severe icing in widespread layer cloud over the region.",
       "a line of embedded thunderstorms.",
       "an ash cloud from a volcanic eruption.",
       "widespread surface visibility below 3 SM.",
@@ -192,7 +192,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     q: "Subsiding air typically produces",
     options: [
       "warming, drying and stability, often with haze.",
-      "towering cumulus, cumulonimbus and showers.",
+      "towering cumulus, cumulonimbus and heavy afternoon showers.",
       "freezing drizzle from low stratus.",
       "a lowering of the tropopause.",
     ],
@@ -206,7 +206,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Freezing rain at the surface indicates",
     options: [
-      "a deep sub-zero layer from cloud base to the surface.",
+      "a deep sub-zero layer of air from the cloud base to the surface.",
       "strong convection with tops above the freezing level.",
       "an approaching cold front, and nothing else.",
       "an above-freezing layer aloft over sub-zero surface air.",
@@ -223,7 +223,7 @@ export const CANADA_TC_CPL_METEOROLOGY_QUESTIONS: Question[] = [
     options: [
       "a trough of warm air aloft, formed in an occlusion.",
       "a surface front between two warm air masses.",
-      "the turbulent layer beneath a jet stream core.",
+      "the layer of turbulence found beneath a jet stream core.",
       "a low inversion caused by radiation cooling.",
     ],
     answer: 0,

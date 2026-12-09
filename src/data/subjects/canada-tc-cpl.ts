@@ -3,6 +3,10 @@ import { CANADA_TC_CPL_AIR_LAW_QUESTIONS } from "../categories/canada-tc-cpl/air
 import { CANADA_TC_CPL_NAVIGATION_QUESTIONS } from "../categories/canada-tc-cpl/navigation";
 import { CANADA_TC_CPL_METEOROLOGY_QUESTIONS } from "../categories/canada-tc-cpl/meteorology";
 import { CANADA_TC_CPL_AERONAUTICS_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge";
+import { CANADA_TC_CPL_AIR_LAW_2_QUESTIONS } from "../categories/canada-tc-cpl/air-law-2";
+import { CANADA_TC_CPL_NAVIGATION_2_QUESTIONS } from "../categories/canada-tc-cpl/navigation-2";
+import { CANADA_TC_CPL_METEOROLOGY_2_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-2";
+import { CANADA_TC_CPL_AERONAUTICS_2_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-2";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -21,6 +25,11 @@ const questions: Question[] = [
   ...CANADA_TC_CPL_NAVIGATION_QUESTIONS,
   ...CANADA_TC_CPL_METEOROLOGY_QUESTIONS,
   ...CANADA_TC_CPL_AERONAUTICS_QUESTIONS,
+  // Batch 2 (fatigue rules, TAF coding, wind problems, systems failures)
+  ...CANADA_TC_CPL_AIR_LAW_2_QUESTIONS,
+  ...CANADA_TC_CPL_NAVIGATION_2_QUESTIONS,
+  ...CANADA_TC_CPL_METEOROLOGY_2_QUESTIONS,
+  ...CANADA_TC_CPL_AERONAUTICS_2_QUESTIONS,
   // New batches: APPEND below so existing question IDs never shift.
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 

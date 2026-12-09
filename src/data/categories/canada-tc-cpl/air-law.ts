@@ -61,7 +61,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     q: "In Class C airspace, ATC provides separation",
     options: [
       "between IFR aircraft, plus IFR–VFR conflict resolution when necessary.",
-      "between all aircraft, IFR and VFR alike, at all times.",
+      "between all aircraft, IFR and VFR alike, at all times and all levels.",
       "between VFR aircraft only, with traffic information for IFR.",
       "to no aircraft; only traffic information is provided.",
     ],
@@ -90,7 +90,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "An aircraft without a working radio may enter Class C airspace VFR",
     options: [
-      "at no time; a working radio is mandatory in Class C.",
+      "at no time; a working radio is mandatory everywhere in Class C.",
       "by day or night, if the transponder is squawking 7600.",
       "in daylight and VMC, with ATC permission obtained beforehand.",
       "only when landing at the aerodrome within the zone.",
@@ -105,7 +105,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "The airspace identifier CYA113(A) denotes",
     options: [
-      "a restricted area used for aircraft test flights.",
+      "a restricted area used by manufacturers for aircraft test flights.",
       "a danger area located in the province of Alberta.",
       "an advisory area used for parachute descents.",
       "an advisory area where acrobatic flying takes place.",
@@ -121,7 +121,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     q: "Unless otherwise specified, the rules that apply inside Class F advisory airspace are",
     options: [
       "the rules of the surrounding airspace, active or not.",
-      "Class G rules at all times, whatever lies around it.",
+      "Class G rules at all times, whatever the airspace around it.",
       "Class E rules, but only while the area is active.",
       "only the rules published by the user agency.",
     ],
@@ -227,7 +227,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     options: [
       "a VFR flight plan has been filed with an FIC for the whole route.",
       "the destination aerodrome has a current TAF showing VFR conditions.",
-      "ceilings everywhere along the route are forecast at 1 000 ft or more.",
+      "ceilings everywhere along the route are forecast at 1 000 ft AGL or more, all day.",
       "reports and forecasts, if obtainable, show VFR is possible en route and at destination.",
     ],
     answer: 3,
@@ -240,7 +240,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "For night VFR under Subpart 703, CAR 605.16(4) requires which instruments in addition to the basic night VFR equipment?",
     options: [
-      "a DME, an ADF and a second VHF communication radio.",
+      "a DME, an ADF and a second VHF communication radio for backup.",
       "a radar altimeter and an IFR-approved GPS receiver.",
       "attitude indicator, VSI, pitot icing protection and an OAT gauge.",
       "nothing beyond the basic 605.16(1) night VFR list.",
@@ -285,7 +285,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     q: "For night VFR within the Northern Domestic Airspace, 605.16 requires",
     options: [
       "a means of establishing direction that is not magnetic.",
-      "a second magnetic compass mounted away from the first.",
+      "a second magnetic compass mounted well away from the first.",
       "an IFR-approved GPS with a moving-map display.",
       "a radio altimeter with an audible height alert.",
     ],
@@ -317,7 +317,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
       "only in flight at night, not while taxiing on the ground.",
       "at night, airborne or on the ground, and on water sunset to sunrise.",
       "only inside controlled airspace, by day or by night.",
-      "from engine start to shutdown, day or night, at all times.",
+      "from engine start to shutdown, day or night, at all times on every flight.",
     ],
     answer: 1,
     explain:
@@ -330,7 +330,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     q: "With no approved MEL, an aircraft whose ELT is unserviceable may continue to operate for up to",
     options: [
       "10 days, after which the aircraft must be grounded.",
-      "90 days, provided the journey log records the defect.",
+      "90 days, provided the journey log records the defect and the date.",
       "no time at all; the aircraft is grounded immediately.",
       "30 days, if the ELT is removed, sent for repair and placarded.",
     ],
@@ -344,7 +344,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Which aircraft is exempt from carrying an ELT?",
     options: [
-      "an air taxi aeroplane on a flight of less than 30 minutes.",
+      "an air taxi aeroplane on any flight of less than 30 minutes' duration.",
       "any aircraft operating day VFR in controlled airspace.",
       "an FTU aircraft training within 25 NM of the departure aerodrome.",
       "any aircraft carrying a satellite tracking device instead.",
@@ -374,7 +374,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "At a cabin-pressure altitude between 10 000 and 13 000 ft ASL, crew members must use supplemental oxygen",
     options: [
-      "at all times while at those cabin altitudes, however brief.",
+      "at all times while at those cabin altitudes, however brief the time spent.",
       "only at night, when hypoxia is hardest to notice.",
       "only once the cabin altitude exceeds 12 500 ft.",
       "for any part of the flight at those altitudes over 30 minutes.",
@@ -404,7 +404,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Arriving at an uncontrolled aerodrome inside an MF area, the pilot should make the initial report",
     options: [
-      "10 NM from the aerodrome, regardless of the aircraft's speed.",
+      "10 NM from the aerodrome, regardless of the aircraft's speed or altitude.",
       "before entering the MF area, at least 5 minutes before if possible.",
       "on joining the circuit, giving position in the circuit only.",
       "exactly 3 minutes before reaching the MF area boundary.",
@@ -451,7 +451,7 @@ export const CANADA_TC_CPL_AIR_LAW_QUESTIONS: Question[] = [
     options: [
       "ask ATC for a clearance that keeps the aircraft in VMC.",
       "continue as cleared and advise ATC after landing.",
-      "request special VFR to continue in the same airspace.",
+      "request special VFR so as to continue in the same Class B airspace.",
       "descend below the Class B base without informing ATC.",
     ],
     answer: 0,

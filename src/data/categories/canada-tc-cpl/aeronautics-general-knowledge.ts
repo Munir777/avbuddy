@@ -44,7 +44,7 @@ export const CANADA_TC_CPL_AERONAUTICS_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Compared with a forward CG, an aft CG (within limits) results in",
     options: [
-      "a higher stall speed but better longitudinal stability.",
+      "a higher stall speed but noticeably better longitudinal stability.",
       "a higher stall speed and a lower cruise speed.",
       "no measurable change in stall speed or cruise speed.",
       "a lower stall speed, slightly faster cruise and less stability.",
@@ -121,7 +121,7 @@ export const CANADA_TC_CPL_AERONAUTICS_QUESTIONS: Question[] = [
       "holds sea-level manifold pressure up to its critical altitude.",
       "raises the effective octane rating of the fuel.",
       "cools the cylinders during high-power operation.",
-      "removes the need to lean the mixture at altitude.",
+      "removes any need to lean the mixture at higher altitudes.",
     ],
     answer: 0,
     explain:
@@ -133,7 +133,7 @@ export const CANADA_TC_CPL_AERONAUTICS_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "With a constant-speed propeller, increasing manifold pressure while the RPM is too low can cause",
     options: [
-      "an overspeed of the propeller beyond red line.",
+      "an overspeed of the propeller beyond its red line limit.",
       "carburettor icing from the higher airflow.",
       "excessive cylinder pressure and possible detonation.",
       "an over-lean mixture at the idle setting.",
@@ -195,7 +195,7 @@ export const CANADA_TC_CPL_AERONAUTICS_QUESTIONS: Question[] = [
     options: [
       "bare ice with no sand applied.",
       "slush, water, wet snow, or dry snow over 1 inch.",
-      "compacted snow, sanded or unsanded.",
+      "compacted snow, whether it has been sanded or not.",
       "sand spread over a layer of ice.",
     ],
     answer: 1,
@@ -209,7 +209,7 @@ export const CANADA_TC_CPL_AERONAUTICS_QUESTIONS: Question[] = [
     q: "Adverse yaw in a turn entry is caused by",
     options: [
       "the corkscrewing propeller slipstream.",
-      "down-force from the horizontal stabilizer.",
+      "down-force from the horizontal stabilizer during the roll.",
       "more induced drag on the rising (outside) wing.",
       "too much rudder applied in the entry.",
     ],
@@ -223,7 +223,7 @@ export const CANADA_TC_CPL_AERONAUTICS_QUESTIONS: Question[] = [
     system: SYSTEM,
     q: "Washout in a wing means that",
     options: [
-      "the tip has more incidence than the root, so the tip stalls first.",
+      "the tip has more incidence than the root, so the tip stalls first, ahead of the root.",
       "the tip has less incidence than the root, so the root stalls first.",
       "the wing is built with no dihedral at all.",
       "vortex generators are fitted near the tip.",
@@ -269,7 +269,7 @@ export const CANADA_TC_CPL_AERONAUTICS_QUESTIONS: Question[] = [
     q: "In Threat and Error Management, an \"undesired aircraft state\" is",
     options: [
       "any external threat such as weather or terrain.",
-      "an aircraft defect entered in the journey log.",
+      "an aircraft defect entered in the journey log after a flight.",
       "a position, speed or configuration error that reduces margins.",
       "any deviation from the company's written SOPs.",
     ],
@@ -299,7 +299,7 @@ export const CANADA_TC_CPL_AERONAUTICS_QUESTIONS: Question[] = [
     q: "Hyperventilation and hypoxia can be hard to tell apart in flight. A safe first response when unsure is to",
     options: [
       "breathe faster to raise blood oxygen levels.",
-      "climb to get above the affected layer of air.",
+      "climb immediately to get above the affected layer of air.",
       "ignore it, since both resolve on their own.",
       "use oxygen (or descend) and slow the breathing rate.",
     ],
