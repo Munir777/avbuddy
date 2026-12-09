@@ -264,3 +264,142 @@ rmi("cpl-rmi-b.svg", 300, 225)
 hsi("cpl-hsi-a.svg", 270, 270, 2, "TO")      # 2 dots right, TO
 hsi("cpl-hsi-b.svg", 90, 360, -1, "FROM")   # heading 090, course 360, 1 dot left, FROM
 print(sorted(os.listdir(OUT)))
+
+
+# ================================================================ batch 6
+def crosswind_chart():
+    W, H = 560, 520
+    ox, oy, R = 60, 470, 420  # origin bottom-left, radius px for 40 kt
+    k = R / 40
+    b = t(W / 2, 22, "Wind component chart (illustration)", 14, "middle", weight="bold")
+    for kt in range(0, 41, 5):
+        b += line(ox + kt * k, oy, ox + kt * k, oy - R, "#e6e6e6")
+        b += line(ox, oy - kt * k, ox + R, oy - kt * k, "#e6e6e6")
+        if kt:
+            b += t(ox + kt * k, oy + 15, str(kt), 10, "middle", "#444")
+            b += t(ox - 6, oy - kt * k + 4, str(kt), 10, "end", "#444")
+    for kt in range(10, 41, 10):
+        b += f'<path d="M{ox},{oy-kt*k} A{kt*k},{kt*k} 0 0 1 {ox+kt*k},{oy}" fill="none" stroke="#1f4fd1" stroke-width="1.5"/>'
+        b += t(ox + kt * k * math.cos(math.radians(80)) + 4, oy - kt * k * math.sin(math.radians(80)) - 2, f"{kt} kt", 10, "start", "#1f4fd1")
+    for ang in range(0, 91, 10):
+        a = math.radians(ang)
+        b += line(ox, oy, ox + R * math.sin(a), oy - R * math.cos(a), "#c4231f", 1, "4 4")
+        b += t(ox + (R + 12) * math.sin(a), oy - (R + 12) * math.cos(a) + 4, f"{ang}°", 10, "middle", "#c4231f")
+    b += line(ox, oy, ox + R, oy, "#111", 1.5) + line(ox, oy, ox, oy - R, "#111", 1.5)
+    b += t(ox + R / 2, oy + 34, "Crosswind component (kt)", 12, "middle")
+    b += f'<text x="18" y="{oy-R/2}" font-size="12" text-anchor="middle" transform="rotate(-90 18 {oy-R/2})">Headwind component (kt)</text>'
+    b += t(ox + R - 4, 48, "Red lines: angle between wind and runway", 10, "end", "#c4231f")
+    b += t(ox + R - 4, 62, "Blue arcs: wind speed", 10, "end", "#1f4fd1")
+    svg("cpl-crosswind-chart.svg", W, H, b)
+
+
+def density_chart():
+    W, H = 680, 460
+    x0, y0, x1, y1 = 80, 400, 590, 50
+    tmin, tmax, dmin, dmax = -20, 40, -2000, 12000
+    X = lambda tc: x0 + (tc - tmin) / (tmax - tmin) * (x1 - x0)
+    Y = lambda d: y0 - (d - dmin) / (dmax - dmin) * (y0 - y1)
+    b = t(W / 2, 24, "Density altitude chart (illustration)", 14, "middle", weight="bold")
+    for tc in range(-20, 41, 5):
+        b += line(X(tc), y0, X(tc), y1, "#e6e6e6")
+        if tc % 10 == 0:
+            b += t(X(tc), y0 + 16, f"{tc}", 11, "middle")
+    for d in range(-2000, 12001, 1000):
+        b += line(x0, Y(d), x1, Y(d), "#e6e6e6")
+        if d % 2000 == 0:
+            b += t(x0 - 6, Y(d) + 4, f"{d:,}".replace(",", " "), 10, "end")
+    for pa in range(0, 8001, 1000):
+        f = lambda tc: pa + 120 * (tc - (15 - 2 * pa / 1000))
+        ta, tb = tmin, tmax
+        # clip
+        pts = [(tc, f(tc)) for tc in range(tmin, tmax + 1) if dmin <= f(tc) <= dmax]
+        if len(pts) > 1:
+            b += line(X(pts[0][0]), Y(pts[0][1]), X(pts[-1][0]), Y(pts[-1][1]), "#1f4fd1", 1.4)
+            lx, ly = pts[-1]
+            b += t(X(lx) + 3, Y(ly) - 3, f"PA {pa:,}".replace(",", " "), 9, "start", "#1f4fd1")
+    # ISA line
+    pts = [(15 - 2 * d / 1000, d) for d in range(dmin, dmax + 1, 500) if tmin <= 15 - 2 * d / 1000 <= tmax]
+    b += line(X(pts[0][0]), Y(pts[0][1]), X(pts[-1][0]), Y(pts[-1][1]), "#c4231f", 2, "6 4")
+    b += t(X(pts[-1][0]) + 4, Y(pts[-1][1]) + 14, "ISA", 11, "start", "#c4231f", "bold")
+    b += line(x0, y0, x1, y0, "#111", 1.5) + line(x0, y0, x0, y1, "#111", 1.5)
+    b += t((x0 + x1) / 2, y0 + 36, "Outside air temperature (°C)", 12, "middle")
+    b += f'<text x="20" y="{(y0+y1)/2}" font-size="12" text-anchor="middle" transform="rotate(-90 20 {(y0+y1)/2})">Density altitude (ft)</text>'
+    svg("cpl-density-chart.svg", W, H, b)
+
+
+def text_panel(name, title, lines, W=680, lh=22, size=14, mono=True):
+    H = 60 + lh * len(lines) + 10
+    fam = ' font-family="Courier New, monospace"' if mono else ""
+    b = t(W / 2, 26, title, 13, "middle", weight="bold")
+    b += f'<rect x="16" y="40" width="{W-32}" height="{lh*len(lines)+14}" fill="#f7f7f2" stroke="#999"/>'
+    for i, l in enumerate(lines):
+        l2 = l.replace("&", "&amp;").replace("<", "&lt;")
+        b += f'<text x="28" y="{62+i*lh}" font-size="{size}"{fam} fill="#111" xml:space="preserve">{l2}</text>'
+    svg(name, W, H, b)
+
+
+def landing_table():
+    W, H = 620, 320
+    b = t(W / 2, 26, "Landing distance — ground roll (ft), paved dry runway, max landing weight, full flaps", 12, "middle", weight="bold")
+    temps = [0, 20, 40]
+    rows = [(0, [560, 600, 640]), (2000, [600, 645, 690]), (4000, [645, 695, 745])]
+    cx = [90, 260, 380, 500]
+    y = 70
+    b += f'<rect x="40" y="{y-22}" width="540" height="{34*4}" fill="none" stroke="#111"/>'
+    b += t(cx[0] + 40, y, "Pressure altitude", 12, "middle", weight="bold")
+    for i, tc in enumerate(temps):
+        b += t(cx[i + 1], y, f"{tc} °C", 12, "middle", weight="bold")
+    for r, (pa, vals) in enumerate(rows):
+        yy = y + 34 * (r + 1)
+        b += line(40, yy - 22, 580, yy - 22, "#999")
+        b += t(cx[0] + 40, yy, f"{pa:,} ft".replace(",", " "), 12, "middle")
+        for i, v in enumerate(vals):
+            b += t(cx[i + 1], yy, str(v), 12, "middle")
+    for xx in [210, 320, 440]:
+        b += line(xx, y - 22, xx, y - 22 + 34 * 4, "#999")
+    notes = ["NOTES:", "1. Decrease distance 10% for each 9 kt of headwind.",
+             "2. Increase distance 10% for each 2 kt of tailwind.",
+             "3. Dry grass runway: increase ground roll by 40%.",
+             "4. Total distance over a 50-ft obstacle = ground roll × 2.2."]
+    for i, n in enumerate(notes):
+        b += t(48, 222 + 20 * i, n, 12, weight="bold" if i == 0 else "normal")
+    svg("cpl-landing-table.svg", W, H, b)
+
+
+def nav_log():
+    W, H = 720, 250
+    b = t(W / 2, 24, "VFR navigation log (partially completed) — TAS 110 kt, wind 300°T/20 kt, var 10°W, fuel 9 USG/h", 12, "middle", weight="bold")
+    hdr = ["Leg", "TC", "W/V", "TH", "Var", "MH", "GS", "Dist", "Time", "Fuel"]
+    xs = [50, 110, 180, 260, 320, 380, 450, 520, 590, 660]
+    rows = [["A–B", "075°", "300/20", "068°", "10°W", "?", "123", "64", "?", "?"],
+            ["B–C", "160°", "300/20", "167°", "10°W", "177°", "?", "48", "23", "3.5"]]
+    b += f'<rect x="20" y="40" width="680" height="110" fill="none" stroke="#111"/>'
+    for i, h in enumerate(hdr):
+        b += t(xs[i], 62, h, 12, "middle", weight="bold")
+    b += line(20, 72, 700, 72, "#111")
+    for r, row in enumerate(rows):
+        yy = 100 + 34 * r
+        for i, v in enumerate(row):
+            b += t(xs[i], yy, v, 13, "middle", "#c4231f" if v == "?" else "#111", "bold" if v == "?" else "normal")
+    b += t(30, 180, "Units: GS kt, distance NM, time min, fuel USG.", 11, fill="#444")
+    b += t(30, 200, "Departure A at 1520Z. Day VFR. Reserve per CAR 602.88.", 11, fill="#444")
+    svg("cpl-nav-log.svg", W, H, b)
+
+
+crosswind_chart(); density_chart(); landing_table(); nav_log()
+text_panel("cpl-taf.svg", "TAF to decode (illustrative — not real data)", [
+    "TAF CYXX 091140Z 0912/1012 24012KT P6SM SCT030 BKN080",
+    "     TEMPO 0914/0918 5SM -SHRA BKN025",
+    "     FM091900 30020G30KT P6SM SCT035",
+    "     BECMG 0922/0924 32010KT",
+    "     FM100300 VRB03KT 2SM BR OVC004",
+    "     PROB30 1006/1010 1/2SM FG VV002",
+    "     RMK NXT FCST BY 091500Z",
+])
+text_panel("cpl-metars.svg", "METARs to compare (illustrative — not real data)", [
+    "METAR CYAA 091600Z 27008KT 15SM FEW040 BKN110 18/06 A3001",
+    "METAR CYBB 091600Z 09012KT 2SM -RA BR OVC007 08/07 A2968",
+    "METAR CYCC 091600Z 34018G28KT 6SM -SHSN BKN025 M02/M06 A2987",
+    "SPECI CYDD 091612Z 00000KT 1/4SM FZFG VV001 M04/M04 A3012",
+], W=720, size=13)
+print("ok")
