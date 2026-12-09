@@ -30,6 +30,7 @@ import { CANADA_TC_CPL_NAVIGATION_7_QUESTIONS } from "../categories/canada-tc-cp
 import { CANADA_TC_CPL_METEOROLOGY_7_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-7";
 import { CANADA_TC_CPL_AERONAUTICS_7_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-7";
 import { CANADA_TC_CPL_DIAGRAM_3_QUESTIONS } from "../categories/canada-tc-cpl/diagram-questions-3";
+import { CANADA_TC_CPL_GFA_QUESTIONS } from "../categories/canada-tc-cpl/gfa-questions";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -84,6 +85,7 @@ const questions: Question[] = [
   ...CANADA_TC_CPL_AERONAUTICS_7_QUESTIONS,
   // Batch 7 diagram set (airspace cross-section, cruise table, temperature sounding)
   ...CANADA_TC_CPL_DIAGRAM_3_QUESTIONS,
+  ...CANADA_TC_CPL_GFA_QUESTIONS,
   // New batches: APPEND below so existing question IDs never shift.
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 
