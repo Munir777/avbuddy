@@ -3,17 +3,17 @@
 Running log so work can resume in a new session. Update this file with every batch.
 Conventions are the same as the PPL bank (see `docs/canada-tc-ppl-progress.md`, "Rules agreed with Munir" and "Tools").
 
-## Status (last updated 2026-12-09, after batch 3)
+## Status (last updated 2026-12-09, after batch 4)
 
 - **Subject:** `Canada TC CPL`. It has 4 systems that mirror the mandatory sections of Transport Canada's CPL written exam (TP 12881, CPAER). The system names are the same as the PPL subject's, so the colours are reused.
-- **Total:** 298 questions. **Goal set by Munir: at least 1 000.**
+- **Total:** 398 questions. **Goal set by Munir: at least 1 000.**
 
 | Section (system name) | Questions |
 |---|---|
-| Air Law and Procedures | 80 |
-| Navigation and Radio Aids | 73 |
-| Meteorology | 75 |
-| Aeronautics - General Knowledge | 70 |
+| Air Law and Procedures | 105 |
+| Navigation and Radio Aids | 98 |
+| Meteorology | 100 |
+| Aeronautics - General Knowledge | 95 |
 
 ### Batches committed
 
@@ -22,6 +22,7 @@ Conventions are the same as the PPL bank (see `docs/canada-tc-ppl-progress.md`, 
 | 1 | 2026-12-09 | 88 | Air Law 30: Part VII air taxi rules (703.22–703.29), 605.16(4) commercial night VFR, fuses and landing light, NDA, Class A/B/C/D/F, ELT, journey log, oxygen, MF and arrival reports. Nav 18: 1-in-60, double track error, wind triangles, TAS/DA, relative bearings, VOR time to station, climb/descent. Met 20: FB decoding (100+ kt), GFA structure and timing, AIRMET criteria and validity, stability, TROWAL, microburst, jet stream CAT. AGK 20: load factor, Va, CG, weight shift, Vx/Vy, glide/endurance, turbo, contamination, CRFI, TEM, human factors |
 | 2 | 2026-12-09 | 110 | Air Law 25: current Part VII Division III fatigue limits (700.27 flight time 112/300/1 000 h, 8 h single-pilot; 700.29 hours of work 2 200/192 h), Subpart 702 aerial work limits (1 200/300/120/60 h), CPL medical validity (12 months; 6 months at 40+ single-pilot with passengers, or 60+), recency 5 yr/24 mo/6 mo, forest fire 5 NM/3 000 ft, 602.14 minimum altitudes, interception signals, wake turbulence, low-level wind shear. Nav 30: more wind triangles incl. finding the wind, TAS, pressure/density/true altitude, fuel/endurance with reserve, climb gradient, conversions, ETA revision, opening/closing angles, relative bearings, chart projections, VOR/NDB limits, GNSS, turn radius. Met 30: TAF validity/FM/BECMG/TEMPO/PROB/VC/WS/P6SM/gusts, METAR remarks/altimeter/WS, SIGMET, ISA, upper-air levels, lake-effect, fronts, thunderstorm stages, hail, icing types, hoar frost, advection fog, cloud base, mountain waves, katabatic, Buys Ballot, high-to-low, squall line. AGK 25: detonation, carb/induction icing, mixture, fuel colours, alternator/vacuum failure, pitot-static blockages, alternate static, compass errors, ASI arcs, load limits, dihedral, precession, crosswind, hydroplaning, hypoxia types, hazardous attitudes, spin vs spiral. Plus a length-tell pass over batches 1–2 (distractors lengthened so the correct answer isn't reliably longest) |
 | 3 | 2026-12-09 | 100 | Air Law 25: VFR OTT minima (602.116), flight plan/itinerary rules (602.73, 25 NM, foreign flights), NDA true track, IFR 18 000–FL 600, VFR cruising altitudes, 12 h alcohol rule, ADIZ (602.145), TSB reportable incidents and serious-injury definition, TCA floor 700 ft, life jackets, first aid kit, MF departure/through-flight, NORDO traffic window, transponder 1200/1400. Nav 25: wind triangles, TAS, compass heading chain with deviation, isogonic/agonic, civil twilight and night, longitude/time, VOR dual (4°) and airborne (±6°) checks, NDB bands, RAIM (5 satellites), fuel/weight conversions, night VFR fuel, VOR/RMI interpretation, reverse sensing, night effect, great circle, air position. Met 25: inversions, air-mass modification, stability, ACC, warm/cold front sequences, frontolysis, jet stream, supercooled droplets, turbulence intensity, mechanical turbulence, diurnal wind, sea breeze, virga, FIC, AWOS, GFA heights ASL, FB interpolation, FZDZ, microburst on approach, dew point, sublimation, ice pellets. AGK 25: lift vs V², induced drag, aspect ratio, slots, spoilers, winglets, sweep, turn radius/rate, 45° load factor, CG computation, fuel burn CG shift, takeoff performance, contaminated runways, turbine and FADEC, decompression, SCUBA, runway illusions, somatogravic illusion, night vision, SOPs, automation, employer pressure, circadian low |
+| 4 | 2026-12-09 | 100 | Air Law 25: PAPI indications, ARCAL (15 NM, 15 min, CFS), ELT test (first 5 min of UTC hour, 5 s), ground-to-air signals (V, X), 7500/7600/7700, right of way (602.19), 602.31 clearances, HOLD/HOLD SHORT readback, circuits (left-hand, 1 000 ft AAE), MAYDAY/PAN PAN, distress message content, 126.7 en route, formation flight, dropping objects. Nav 25: wind/TAS, PNR and ETP, specific range, fuel weight, 3° descent planning, fixes and position lines, lost procedures, low-level nav, CFS and NOTAM, chart scales, visual angle of departure, 10° drift lines, DME arcs, OFF flag, station ident, 602.71, documents on board. Met 25: original METAR/TAF/PIREP strings to decode (ceiling, true winds, VV, +TSRAGR, small spread, TAF validity, NXT FCST, PIREP fields), surface/upper charts, station pressure, altimeter check, Chinook, ridge crossing, whiteout, ice fog, BLSN vs DRSN, warm-to-cold altimetry, prairie air mass storms, approaching low, trough, highs, inversion shear, thunderstorm avoidance, col. AGK 25: breakers, hot mag, dual ignition, four-stroke cycle, diesels, oil pressure/temperature, tank vents and baffles, oxygen systems, pressure differential, boots, brakes, AHRS, slaved HSI, radar altimeter, forward slip, wheelbarrowing, soft-field takeoff, turbulence speed, yellow arc, preheat, bird strikes, landing lights, taxiing in wind, approved AFM |
 
 ## Scope: CPL vs PPL
 
@@ -51,4 +52,4 @@ Conventions are the same as the PPL bank (see `docs/canada-tc-ppl-progress.md`, 
 ## Tools (CPL-specific)
 
 - `scripts/question-tools/wire_cpl_batch.py N "note"` appends batch N's four section files to `src/data/subjects/canada-tc-cpl.ts`. Run it from the repo root.
-- Bank guessability after batch 3: the correct answer is strictly longest in 16% of questions and strictly shortest in 8% (target under ~25%).
+- Bank guessability after batch 4: the correct answer is strictly longest in 20% of questions and strictly shortest in 9% (target under ~25%).

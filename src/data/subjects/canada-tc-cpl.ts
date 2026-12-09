@@ -11,6 +11,10 @@ import { CANADA_TC_CPL_AIR_LAW_3_QUESTIONS } from "../categories/canada-tc-cpl/a
 import { CANADA_TC_CPL_NAVIGATION_3_QUESTIONS } from "../categories/canada-tc-cpl/navigation-3";
 import { CANADA_TC_CPL_METEOROLOGY_3_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-3";
 import { CANADA_TC_CPL_AERONAUTICS_3_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-3";
+import { CANADA_TC_CPL_AIR_LAW_4_QUESTIONS } from "../categories/canada-tc-cpl/air-law-4";
+import { CANADA_TC_CPL_NAVIGATION_4_QUESTIONS } from "../categories/canada-tc-cpl/navigation-4";
+import { CANADA_TC_CPL_METEOROLOGY_4_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-4";
+import { CANADA_TC_CPL_AERONAUTICS_4_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-4";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -39,6 +43,11 @@ const questions: Question[] = [
   ...CANADA_TC_CPL_NAVIGATION_3_QUESTIONS,
   ...CANADA_TC_CPL_METEOROLOGY_3_QUESTIONS,
   ...CANADA_TC_CPL_AERONAUTICS_3_QUESTIONS,
+  // Batch 4 (PAPI/ARCAL, emergencies, right of way, PNR/ETP, METAR/TAF/PIREP decoding, systems, winter ops)
+  ...CANADA_TC_CPL_AIR_LAW_4_QUESTIONS,
+  ...CANADA_TC_CPL_NAVIGATION_4_QUESTIONS,
+  ...CANADA_TC_CPL_METEOROLOGY_4_QUESTIONS,
+  ...CANADA_TC_CPL_AERONAUTICS_4_QUESTIONS,
   // New batches: APPEND below so existing question IDs never shift.
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 
