@@ -103,16 +103,16 @@ export const CANADA_TC_CPL_NAVIGATION_8_QUESTIONS: Question[] = [
   {
     id: 9,
     system: SYSTEM,
-    q: "A pilot homes to an NDB by keeping the ADF needle on the nose in a crosswind. The ground track will be",
+    q: "An aircraft with TACAN avionics tunes a VOR/DME using the paired TACAN channel from the CFS. It can use",
     options: [
-      "a straight line to the station, as long as the needle stays on the nose.",
-      "a straight line offset downwind.",
-      "a circle around the station.",
-      "a curved path, ending up heading into the wind.",
+      "both the bearing and the distance.",
+      "the bearing only.",
+      "neither, since TACAN is military-only.",
+      "the DME distance only.",
     ],
     answer: 3,
-    explain: "Homing never corrects for drift, so the aircraft keeps being blown downwind and keeps turning toward the station. The track curves, and the final part is flown heading into the wind.",
-    reference: "Navigation fundamentals — ADF",
+    explain: "COM 4.7: TACAN users can get distance from a VOR/DME by selecting the paired channel, but only DME information is received. Any apparent radial is a false signal.",
+    reference: "TC AIM COM 4.7",
   },
   {
     id: 10,
