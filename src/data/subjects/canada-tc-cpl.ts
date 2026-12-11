@@ -43,6 +43,10 @@ import { CANADA_TC_CPL_AIR_LAW_10_QUESTIONS } from "../categories/canada-tc-cpl/
 import { CANADA_TC_CPL_NAVIGATION_10_QUESTIONS } from "../categories/canada-tc-cpl/navigation-10";
 import { CANADA_TC_CPL_METEOROLOGY_10_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-10";
 import { CANADA_TC_CPL_AERONAUTICS_10_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-10";
+import { CANADA_TC_CPL_AIR_LAW_11_QUESTIONS } from "../categories/canada-tc-cpl/air-law-11";
+import { CANADA_TC_CPL_NAVIGATION_11_QUESTIONS } from "../categories/canada-tc-cpl/navigation-11";
+import { CANADA_TC_CPL_METEOROLOGY_11_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-11";
+import { CANADA_TC_CPL_AERONAUTICS_11_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-11";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -113,6 +117,11 @@ const questions: Question[] = [
   ...CANADA_TC_CPL_NAVIGATION_10_QUESTIONS,
   ...CANADA_TC_CPL_METEOROLOGY_10_QUESTIONS,
   ...CANADA_TC_CPL_AERONAUTICS_10_QUESTIONS,
+  // Batch 12, files -11 (licensing and survival signals, charts/publications/NOTAMs, PIREP turbulence and wind shear, fire extinguishers and altimeter)
+  ...CANADA_TC_CPL_AIR_LAW_11_QUESTIONS,
+  ...CANADA_TC_CPL_NAVIGATION_11_QUESTIONS,
+  ...CANADA_TC_CPL_METEOROLOGY_11_QUESTIONS,
+  ...CANADA_TC_CPL_AERONAUTICS_11_QUESTIONS,
   // New batches: APPEND below so existing question IDs never shift.
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 

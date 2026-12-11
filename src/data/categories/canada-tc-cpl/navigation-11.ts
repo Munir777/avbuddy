@@ -1,0 +1,148 @@
+import type { Question } from "../../../types";
+
+const SYSTEM = "Navigation and Radio Aids";
+
+// Canada TC CPL -- Navigation batch 12. Aeronautical charts, publications and NOTAMs (TC AIM MAP 1–3).
+
+export const CANADA_TC_CPL_NAVIGATION_11_QUESTIONS: Question[] = [
+  {
+    id: 1,
+    system: SYSTEM,
+    q: "An Aeronautical Information Circular (AIC) is used to give",
+    options: [
+      "advance notice of major changes.",
+      "the daily status of runways at major airports.",
+      "hourly weather observations.",
+      "aerodrome sketches.",
+    ],
+    answer: 0,
+    explain: "MAP 2.3: AICs give advance notification of major changes, or explanatory or advisory information, where the text isn't part of the TC AIM or AIP Canada.",
+    reference: "TC AIM MAP 2.3",
+  },
+  {
+    id: 2,
+    system: SYSTEM,
+    q: "VTAs are published for",
+    options: [
+      "every certified airport.",
+      "only Toronto and Montréal.",
+      "seven major cities, from Vancouver to Montréal.",
+      "all airports with a control tower and a terminal control area.",
+    ],
+    answer: 2,
+    explain: "MAP 2.5.2: VTAs exist for Vancouver, Edmonton, Calgary, Winnipeg, Toronto, Ottawa and Montréal.",
+    reference: "TC AIM MAP 2.5.2",
+  },
+  {
+    id: 3,
+    system: SYSTEM,
+    q: "Which of these is found on the VNC rather than in the CFS?",
+    options: [
+      "Aerodrome sketches.",
+      "Topography and hydrography.",
+      "Telephone numbers for flight planning.",
+      "Availability of services at airports.",
+    ],
+    answer: 1,
+    explain: "MAP 2.5.1 and 2.5.3: the VNC shows topography, hydrography, aerodromes, NAVAIDs, airspace and hazards. The CFS gives NAVAID lists, airport status, services, phone numbers, procedures and aerodrome sketches.",
+    reference: "TC AIM MAP 2.5.1, 2.5.3",
+  },
+  {
+    id: 4,
+    system: SYSTEM,
+    q: "Directory information for a float plane base shown on a VNC is found in the",
+    options: [
+      "CAP.",
+      "CWAS.",
+      "DAH.",
+      "TC AIM.",
+    ],
+    answer: 1,
+    explain: "MAP 2.5.4: the Canada Water Aerodrome Supplement has an aerodrome/facilities directory of all water aerodromes shown on Canadian VFR charts.",
+    reference: "TC AIM MAP 2.5.4",
+  },
+  {
+    id: 5,
+    system: SYSTEM,
+    q: "AIP Canada is amended every",
+    options: [
+      "28 days.",
+      "6 months.",
+      "56 days.",
+      "year.",
+    ],
+    answer: 2,
+    explain: "MAP 2.1: AIP Canada amendments are published every 56 days.",
+    reference: "TC AIM MAP 2.1",
+  },
+  {
+    id: 6,
+    system: SYSTEM,
+    q: "A temporary operational change lasting four months would normally be published in",
+    options: [
+      "the TC AIM.",
+      "a NOTAM only.",
+      "the CFS legend and general section.",
+      "an AIP Supplement.",
+    ],
+    answer: 3,
+    explain: "MAP 2.2: temporary changes of long duration (three months or longer), or short ones with extensive text or graphics, go in an AIP Canada Supplement.",
+    reference: "TC AIM MAP 2.2",
+  },
+  {
+    id: 7,
+    system: SYSTEM,
+    q: "A NOTAM item B) reads 2612141300. This is",
+    options: [
+      "14 December 2026 at 1300Z.",
+      "13 December 2026 at 1400Z.",
+      "26 December at 1413Z.",
+      "1300 local time on 14 December.",
+    ],
+    answer: 0,
+    explain: "MAP 3.2.3.4: item B) is YYMMDDHHMM in UTC: 26 12 14 1300 = 14 December 2026, 1300Z.",
+    reference: "TC AIM MAP 3.2.3.4",
+  },
+  {
+    id: 8,
+    system: SYSTEM,
+    q: "A NOTAM's item C) ends in \"EST\". When that time is reached, the NOTAM",
+    options: [
+      "expires automatically.",
+      "is cancelled automatically by the ATC unit.",
+      "becomes permanent.",
+      "stays until revised or cancelled.",
+    ],
+    answer: 3,
+    explain: "MAP 3.2.3.4: EST means the end time is estimated. Without human intervention the NOTAM remains in force, so it must be revised (NOTAMR) or cancelled (NOTAMC).",
+    reference: "TC AIM MAP 3.2.3.4",
+  },
+  {
+    id: 9,
+    system: SYSTEM,
+    q: "NOTAM number F0002/26 is",
+    options: [
+      "the 26th NOTAM in series F.",
+      "the 2nd 2026 NOTAM in series F.",
+      "valid for 2 days starting on the 26th of the month.",
+      "a NOTAM for flight level 2 600.",
+    ],
+    answer: 1,
+    explain: "MAP 3.2.3.1: series letter, four-digit number, stroke, year. F0002/26 is the 2nd NOTAM of 2026 in series F.",
+    reference: "TC AIM MAP 3.2.3.1",
+  },
+  {
+    id: 10,
+    system: SYSTEM,
+    q: "In a NOTAM's item Q) line, traffic type \"IV\" means the NOTAM affects",
+    options: [
+      "only IFR traffic.",
+      "only VFR traffic.",
+      "international flights only.",
+      "both IFR and VFR traffic.",
+    ],
+    answer: 3,
+    explain: "MAP 3.2.2: type of traffic affected: I (IFR), V (VFR), or IV (IFR and VFR).",
+    reference: "TC AIM MAP 3.2.2",
+  },
+];

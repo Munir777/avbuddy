@@ -1,0 +1,148 @@
+import type { Question } from "../../../types";
+
+const SYSTEM = "Aeronautics - General Knowledge";
+
+// Canada TC CPL -- Aeronautics General Knowledge batch 12. Fire classes and extinguishers (TC AIM AIR 1.4) and the pressure altimeter (AIR 1.5).
+
+export const CANADA_TC_CPL_AERONAUTICS_11_QUESTIONS: Question[] = [
+  {
+    id: 1,
+    system: SYSTEM,
+    q: "A Class C fire involves",
+    options: [
+      "ordinary combustibles such as paper and fabric.",
+      "flammable liquids and greases.",
+      "electrical equipment.",
+      "combustible metals.",
+    ],
+    answer: 2,
+    explain: "AIR 1.4.2: Class A = ordinary combustibles; Class B = flammable liquids and greases; Class C = electrical equipment, where a nonconducting agent is of first importance.",
+    reference: "TC AIM AIR 1.4.2",
+  },
+  {
+    id: 2,
+    system: SYSTEM,
+    q: "On a Class A fire, the most effective agent is",
+    options: [
+      "carbon dioxide.",
+      "a nonconducting dry chemical only, never water.",
+      "Halon 1301.",
+      "water or water-based solutions.",
+    ],
+    answer: 3,
+    explain: "AIR 1.4.2: water or solutions containing large percentages of water are most effective on Class A fires. On Class B, a blanketing effect is essential.",
+    reference: "TC AIM AIR 1.4.2",
+  },
+  {
+    id: 3,
+    system: SYSTEM,
+    q: "Halon 1211 is",
+    options: [
+      "effective on Class A fires only.",
+      "lighter than air and invisible when discharged.",
+      "corrosive to avionics.",
+      "effective on A, B and C fires.",
+    ],
+    answer: 3,
+    explain: "AIR 1.4.3: Halon 1211 is equally effective on A, B and C fires, is at least twice as effective as CO2, and sinks because it is heavier than air.",
+    reference: "TC AIM AIR 1.4.3",
+  },
+  {
+    id: 4,
+    system: SYSTEM,
+    q: "A shortcoming of Halon 1301 is that",
+    options: [
+      "it freezes the skin.",
+      "it has no visible stream.",
+      "it is highly toxic even in small amounts.",
+      "it conducts electricity.",
+    ],
+    answer: 1,
+    explain: "AIR 1.4.3: Halon 1301 is less toxic but less effective than 1211, and turns into an invisible gas when discharged.",
+    reference: "TC AIM AIR 1.4.3",
+  },
+  {
+    id: 5,
+    system: SYSTEM,
+    q: "Using a dry chemical extinguisher in the cockpit can",
+    options: [
+      "reduce visibility and foul contacts.",
+      "cause cold burns.",
+      "spread a Class B fire across the cockpit floor.",
+      "damage only the paint.",
+    ],
+    answer: 0,
+    explain: "AIR 1.4.3: the powder can interfere with visibility, and non-conductive powder deposited on electrical contacts can cause equipment failure. Clean and inspect afterwards.",
+    reference: "TC AIM AIR 1.4.3",
+  },
+  {
+    id: 6,
+    system: SYSTEM,
+    q: "Portable CO2 extinguishers in the cockpit should contain no more than",
+    options: [
+      "2 lb of agent.",
+      "5 lb of agent.",
+      "10 lb of agent.",
+      "20 lb of agent.",
+    ],
+    answer: 1,
+    explain: "AIR 1.4.3: CO2 portables should not exceed 5 lb of agent, to keep them portable and limit CO2 concentration in the crew compartment.",
+    reference: "TC AIM AIR 1.4.3",
+  },
+  {
+    id: 7,
+    system: SYSTEM,
+    q: "With the current altimeter setting, an altimeter reads 120 ft above the known runway elevation. You should",
+    options: [
+      "accept it; ±200 ft is normal.",
+      "subtract 120 ft from all readings for the rest of the flight.",
+      "have maintenance check it.",
+      "reset the subscale until it reads correctly.",
+    ],
+    answer: 2,
+    explain: "AIR 1.5.1: with the current setting, error compared with a known elevation should not exceed ±50 ft. Beyond that, have the altimeter checked by maintenance.",
+    reference: "TC AIM AIR 1.5.1",
+  },
+  {
+    id: 8,
+    system: SYSTEM,
+    q: "Departing with 29.80 in Hg set, you cross a ridge near an airport whose setting is 29.20 in Hg without resetting. Your true altitude is about",
+    options: [
+      "600 ft higher than indicated.",
+      "60 ft lower than indicated.",
+      "the same as indicated.",
+      "600 ft lower than indicated.",
+    ],
+    answer: 3,
+    explain: "AIR 1.5.3: each inch of subscale error shifts the reading about 1 000 ft. A setting 0.60 in too high makes the altimeter read about 600 ft too high, so the aircraft is lower.",
+    reference: "TC AIM AIR 1.5.3",
+  },
+  {
+    id: 9,
+    system: SYSTEM,
+    q: "With the local altimeter setting applied, a pilot can be certain the altimeter reads true altitude only",
+    options: [
+      "when flying directly overhead the airport.",
+      "below 3 000 ft AGL.",
+      "on the ground at that airport.",
+      "in the standard pressure region.",
+    ],
+    answer: 2,
+    explain: "AIR 1.5.4: when the current airport setting is set, the only time the altimeter is certain to show true altitude is on the ground at that airport. In flight it is generally in error due to temperature.",
+    reference: "TC AIM AIR 1.5.4",
+  },
+  {
+    id: 10,
+    system: SYSTEM,
+    q: "In winter, with strong low-level inversions and marginal terrain clearance, the TC AIM advises",
+    options: [
+      "adding 50% to the computed error.",
+      "ignoring temperature error below 3 000 ft AGL.",
+      "halving the computed error.",
+      "setting 29.92 in Hg.",
+    ],
+    answer: 0,
+    explain: "AIR 1.5.4: when strong inversions are likely and altimeters habitually over-read, increase the error found using flight-level temperature by 50% wherever ground separation is marginal.",
+    reference: "TC AIM AIR 1.5.4",
+  },
+];

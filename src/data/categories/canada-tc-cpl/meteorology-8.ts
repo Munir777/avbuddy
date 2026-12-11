@@ -160,16 +160,16 @@ export const CANADA_TC_CPL_METEOROLOGY_8_QUESTIONS: Question[] = [
   {
     id: 12,
     system: SYSTEM,
-    q: "A METAR contains \"WS RWY26\". This reports wind shear",
+    q: "Flying into the United States, you see an \"ASOS\" report. In Canadian terms, ASOS is the equivalent of",
     options: [
-      "anywhere within 10 NM of the aerodrome, at any height up to 10 000 ft AGL.",
-      "above 1 500 ft AGL near runway 26.",
-      "within 1 500 ft AGL on the takeoff or approach path of runway 26.",
-      "only on the runway surface.",
+      "an LWIS reporting only four elements.",
+      "a human-observed METAR.",
+      "an AWOS giving METAR AUTO.",
+      "a WxCam site.",
     ],
     answer: 2,
-    explain: "The wind shear group reports low-level wind shear (within 1 500 ft AGL) along the takeoff or approach path of the designated runway. WS ALL RWY means it affects all runways.",
-    reference: "TC AIM MET 8.1",
+    explain: "MET 1.2.4.1 note: the US term ASOS is equivalent to Canadian AWOS producing METAR AUTO. In the US, \"AWOS\" usually corresponds to the Canadian LWIS, with several levels of capability.",
+    reference: "TC AIM MET 1.2.4.1",
   },
   {
     id: 13,

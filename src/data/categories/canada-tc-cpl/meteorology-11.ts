@@ -1,0 +1,148 @@
+import type { Question } from "../../../types";
+
+const SYSTEM = "Meteorology";
+
+// Canada TC CPL -- Meteorology batch 12. PIREP turbulence and wind shear reporting (TC AIM MET 2.2–2.3) and observation basics (MET 1.2.1).
+
+export const CANADA_TC_CPL_METEOROLOGY_11_QUESTIONS: Question[] = [
+  {
+    id: 1,
+    system: SYSTEM,
+    q: "Slight, rapid, somewhat rhythmic bumpiness without appreciable change in altitude or attitude should be reported as",
+    options: [
+      "light chop.",
+      "light turbulence.",
+      "moderate chop.",
+      "moderate turbulence.",
+    ],
+    answer: 0,
+    explain: "MET 2.2.2: light turbulence causes slight, erratic changes in altitude or attitude; light chop is slight, rapid, rhythmic bumpiness without appreciable changes.",
+    reference: "TC AIM MET 2.2.2",
+  },
+  {
+    id: 2,
+    system: SYSTEM,
+    q: "Turbulence causes large, abrupt changes in attitude; the aircraft is momentarily out of control and occupants are forced violently against their belts. Report it as",
+    options: [
+      "moderate turbulence.",
+      "moderate chop.",
+      "continuous light turbulence.",
+      "severe turbulence.",
+    ],
+    answer: 3,
+    explain: "MET 2.2.2: severe turbulence causes large abrupt changes in altitude or attitude and large airspeed variations; the aircraft may be momentarily out of control.",
+    reference: "TC AIM MET 2.2.2",
+  },
+  {
+    id: 3,
+    system: SYSTEM,
+    q: "Food service and walking in the cabin become difficult and unsecured objects are dislodged. The intensity is",
+    options: [
+      "light.",
+      "severe.",
+      "moderate.",
+      "extreme.",
+    ],
+    answer: 2,
+    explain: "MET 2.2.2: in moderate turbulence or chop, occupants feel definite strain against belts, unsecured objects are dislodged, and food service and walking are difficult.",
+    reference: "TC AIM MET 2.2.2",
+  },
+  {
+    id: 4,
+    system: SYSTEM,
+    q: "Turbulence encountered about half the time on a route segment is reported as",
+    options: [
+      "occasional.",
+      "intermittent.",
+      "continuous.",
+      "isolated.",
+    ],
+    answer: 1,
+    explain: "MET 2.2.2: occasional = less than 1/3 of the time; intermittent = 1/3 to 2/3; continuous = more than 2/3.",
+    reference: "TC AIM MET 2.2.2",
+  },
+  {
+    id: 5,
+    system: SYSTEM,
+    q: "High-level turbulence above about 15 000 ft ASL, not associated with cumuliform cloud, is reported as",
+    options: [
+      "CAT, with its intensity.",
+      "mechanical turbulence over the terrain below.",
+      "convective turbulence.",
+      "wake turbulence.",
+    ],
+    answer: 0,
+    explain: "MET 2.2.2: report it as CAT, preceded by the intensity or chop type.",
+    reference: "TC AIM MET 2.2.2",
+  },
+  {
+    id: 6,
+    system: SYSTEM,
+    q: "Which is NOT one of the items a turbulence PIREP should include?",
+    options: [
+      "The pilot's licence number.",
+      "Location and time (UTC).",
+      "Intensity, and whether in or near cloud.",
+      "Altitude and aircraft type.",
+    ],
+    answer: 0,
+    explain: "MET 2.2.2: report location, time (UTC), intensity, whether in or near cloud, altitude, aircraft type and, when applicable, duration.",
+    reference: "TC AIM MET 2.2.2",
+  },
+  {
+    id: 7,
+    system: SYSTEM,
+    q: "At Canadian aerodromes, low-level wind shear is normally detected",
+    options: [
+      "by ground-based wind shear sensors at every runway.",
+      "mainly through PIREPs.",
+      "by the ATIS anemometer.",
+      "by weather radar alone.",
+    ],
+    answer: 1,
+    explain: "MET 2.3: ground-based wind shear instruments haven't been installed at Canadian aerodromes, so wind shear can normally only be deduced from PIREPs.",
+    reference: "TC AIM MET 2.3",
+  },
+  {
+    id: 8,
+    system: SYSTEM,
+    q: "A pilot without an FMS meets wind shear on final. The PIREP should state",
+    options: [
+      "the exact wind direction and speed at each 100 ft.",
+      "the airspeed change and the altitude.",
+      "only that shear was present.",
+      "the runway in use only.",
+    ],
+    answer: 1,
+    explain: "MET 2.3: pilots without FMS wind data should report the loss or gain of airspeed and the altitude; if they can't, describe the general effect on the aircraft.",
+    reference: "TC AIM MET 2.3",
+  },
+  {
+    id: 9,
+    system: SYSTEM,
+    q: "METARs in Canada are taken",
+    options: [
+      "every 30 minutes at all certified aerodromes.",
+      "every 3 hours.",
+      "only when weather changes.",
+      "hourly, plus SPECIs when needed.",
+    ],
+    answer: 3,
+    explain: "MET 1.2.1: METARs are taken hourly on the hour at over 200 Canadian aerodromes; SPECIs are issued whenever conditions cross specified criteria.",
+    reference: "TC AIM MET 1.2.1",
+  },
+  {
+    id: 10,
+    system: SYSTEM,
+    q: "Where are the RVR sensor locations for an aerodrome shown?",
+    options: [
+      "In the METAR remarks.",
+      "On the VNC.",
+      "On CAP aerodrome charts.",
+      "In the GFA legend box for that region.",
+    ],
+    answer: 2,
+    explain: "MET 1.2.1: the location of sensors used to determine RVR is specified on CAP aerodrome charts.",
+    reference: "TC AIM MET 1.2.1",
+  },
+];
