@@ -39,6 +39,10 @@ import { CANADA_TC_CPL_AIR_LAW_9_QUESTIONS } from "../categories/canada-tc-cpl/a
 import { CANADA_TC_CPL_NAVIGATION_9_QUESTIONS } from "../categories/canada-tc-cpl/navigation-9";
 import { CANADA_TC_CPL_METEOROLOGY_9_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-9";
 import { CANADA_TC_CPL_AERONAUTICS_9_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-9";
+import { CANADA_TC_CPL_AIR_LAW_10_QUESTIONS } from "../categories/canada-tc-cpl/air-law-10";
+import { CANADA_TC_CPL_NAVIGATION_10_QUESTIONS } from "../categories/canada-tc-cpl/navigation-10";
+import { CANADA_TC_CPL_METEOROLOGY_10_QUESTIONS } from "../categories/canada-tc-cpl/meteorology-10";
+import { CANADA_TC_CPL_AERONAUTICS_10_QUESTIONS } from "../categories/canada-tc-cpl/aeronautics-general-knowledge-10";
 
 // One subject's questions, in display order. Kept in its own module so the
 // main app can load each subject as a separate chunk on demand (see
@@ -104,6 +108,11 @@ const questions: Question[] = [
   ...CANADA_TC_CPL_NAVIGATION_9_QUESTIONS,
   ...CANADA_TC_CPL_METEOROLOGY_9_QUESTIONS,
   ...CANADA_TC_CPL_AERONAUTICS_9_QUESTIONS,
+  // Batch 11, files -10 (SAR and ELTs, GNSS/RNAV, Canadian weather services, ditching/glassy water/winter/lasers)
+  ...CANADA_TC_CPL_AIR_LAW_10_QUESTIONS,
+  ...CANADA_TC_CPL_NAVIGATION_10_QUESTIONS,
+  ...CANADA_TC_CPL_METEOROLOGY_10_QUESTIONS,
+  ...CANADA_TC_CPL_AERONAUTICS_10_QUESTIONS,
   // New batches: APPEND below so existing question IDs never shift.
 ].map((q) => ({ ...q, subject: q.subject ?? SUBJECT }));
 
